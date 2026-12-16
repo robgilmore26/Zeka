@@ -4,8 +4,8 @@
   "description": "Learn Serbian with Zeka, your friendly bunny tutor: lessons, flashcards and grammar drills from A1 to C1",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#7EC8E3",
+  "background_color": "#131117",
+  "theme_color": "#131117",
   "orientation": "portrait",
   "icons": [
     {
