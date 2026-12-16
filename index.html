@@ -1093,6 +1093,36 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
 .set-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .set-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--divider);font-size:12px;color:var(--text-2)}
 .set-foot a{color:var(--accent-ink);font-weight:700;text-decoration:none}
+/* Beginner-friendly Case Ladder, 10s Quick Rule Card, Hints & Speak Tiers */
+.td-hero-link{display:block;width:100%;margin-top:10px;padding:6px 4px 0;border:none;background:none;color:rgba(250,245,238,.82);font-size:12px;font-weight:700;cursor:pointer;text-align:center}
+.td-hero-link:active{opacity:.7}
+.cz-guide{background:var(--surface);border:1px solid var(--divider);border-radius:24px;padding:22px 20px;box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.cz-guide-pill{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+.cz-guide-t{font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--text-1);line-height:1.15}
+.cz-guide-d{font-size:14px;color:var(--text-2);line-height:1.48}
+.cz-guide-rules{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.cz-guide-rule{background:var(--surface-raised);border:1px solid var(--divider);border-left:3px solid var(--gold);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--text-1);line-height:1.45;font-weight:600}
+.cz-guide-foot{font-size:12px;color:var(--text-3);text-align:center}
+.cz-hint-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;padding:8px 14px;border-radius:999px;border:1px solid rgba(244,184,96,.35);background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700;cursor:pointer}
+.cz-hint-btn:active{transform:scale(.97)}
+.cz-hint-box{margin-top:12px;padding:11px 14px;border-radius:14px;background:var(--gold-soft);border:1px solid rgba(244,184,96,.32);color:#FCE2B1;font-size:13px;font-weight:600;line-height:1.45;text-align:center;animation:fadeInUp .16s ease}
+.cz-steps{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.cz-step-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:var(--surface);border:1.5px solid var(--divider);border-radius:16px;color:var(--text-1);text-align:left;cursor:pointer;transition:.15s}
+.cz-step-row.act{border-color:var(--accent);background:linear-gradient(135deg,rgba(232,101,74,.14),var(--surface))}
+.cz-step-row:active{transform:scale(.985)}
+.cz-step-num{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--surface-raised);color:var(--text-2);flex-shrink:0}
+.cz-step-row.act .cz-step-num{background:var(--accent);color:#fff}
+.cz-step-row.done .cz-step-num{background:var(--green-soft);color:var(--green-ink)}
+.cz-step-b{flex:1;min-width:0}
+.cz-step-t{font-size:14px;font-weight:800;color:var(--text-1)}
+.cz-step-s{font-size:12px;color:var(--text-2);margin-top:2px;line-height:1.35}
+.cz-step-meta{font-size:11px;font-weight:700;color:var(--text-3);white-space:nowrap}
+.cz-lv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cz-lv-btn{padding:10px 6px;border-radius:12px;border:1px solid var(--divider);background:var(--surface);color:var(--text-2);font-size:12px;font-weight:700;cursor:pointer}
+.cz-lv-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.qs-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);padding:4px;border-radius:14px;border:1px solid var(--divider)}
+.qs-tier{padding:8px 6px;border:none;border-radius:10px;background:transparent;color:var(--text-2);font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.qs-tier.on{background:var(--accent);color:#fff}
 </style>
 </head>
 <body class="on-splash">
@@ -2283,66 +2313,66 @@ const SENT_SR=[
 // Sentences and translations © Tatoeba contributors, CC BY 2.0 FR.
 // tt:[Serbian sentence id, English sentence id] on tatoeba.org — shown as a
 // credit wherever the sentence appears (ttCredit). Keep tt when editing.
-{id:100,sr:'Pitala sam te sinoć.',en:'I asked you last night.',lv:'A1',focus:'tatoeba',blanks:['Pitala'],tt:[4254058,2313692]},
-{id:101,sr:'Vreme je za istinu.',en:'It\'s time for the truth.',lv:'A1',focus:'tatoeba',blanks:['istinu'],tt:[4292424,2882851]},
-{id:102,sr:'To je kubanska cigara.',en:'It\'s a Cuban cigar.',lv:'A1',focus:'tatoeba',blanks:['kubanska'],tt:[3522750,1461953]},
-{id:103,sr:'Da li stižete uskoro?',en:'Are you almost here?',lv:'A1',focus:'tatoeba',blanks:['stižete'],tt:[4371143,3730610]},
-{id:104,sr:'Evo me na putu.',en:'Here I come.',lv:'A1',focus:'tatoeba',blanks:['putu'],tt:[2024433,1112325]},
-{id:105,sr:'Zašto si to uradila?',en:'What did you do it for?',lv:'A1',focus:'tatoeba',blanks:['uradila'],tt:[4258336,2645658]},
-{id:106,sr:'Nema razloga za paniku.',en:'There\'s no reason to panic.',lv:'A1',focus:'tatoeba',blanks:['razloga'],tt:[4238364,4225694]},
-{id:107,sr:'Možda ti treba lopata.',en:'You may need a shovel.',lv:'A1',focus:'tatoeba',blanks:['lopata'],tt:[5024916,5011419]},
-{id:108,sr:'Dozvolite mi da objasnim.',en:'Allow me to explain.',lv:'A1',focus:'tatoeba',blanks:['Dozvolite'],tt:[4324383,3426422]},
-{id:109,sr:'Ne prilazi mojoj devojci.',en:'Stay away from my girlfriend.',lv:'A1',focus:'tatoeba',blanks:['prilazi'],tt:[4250146,4195851]},
-{id:110,sr:'Tom je podigao poštu.',en:'Tom picked up his mail.',lv:'A1',focus:'tatoeba',blanks:['podigao'],tt:[4256612,2546377]},
-{id:111,sr:'Imamo direktan pristup informacijama.',en:'We have direct access to the information.',lv:'A1',focus:'tatoeba',blanks:['informacijama'],tt:[4246589,4213855]},
-{id:112,sr:'Zamalo da zaboravim pasoš.',en:'I almost forgot my passport.',lv:'A1',focus:'tatoeba',blanks:['zaboravim'],tt:[6945611,2291615]},
+{id:100,sr:'Pitala sam te sinoć.',en:'I asked you last night.',lv:'A2',focus:'tatoeba',blanks:['Pitala'],tt:[4254058,2313692]},
+{id:101,sr:'Vreme je za istinu.',en:'It\'s time for the truth.',lv:'A2',focus:'tatoeba',blanks:['istinu'],tt:[4292424,2882851]},
+{id:102,sr:'To je kubanska cigara.',en:'It\'s a Cuban cigar.',lv:'A2',focus:'tatoeba',blanks:['kubanska'],tt:[3522750,1461953]},
+{id:103,sr:'Da li stižete uskoro?',en:'Are you almost here?',lv:'A2',focus:'tatoeba',blanks:['stižete'],tt:[4371143,3730610]},
+{id:104,sr:'Evo me na putu.',en:'Here I come.',lv:'A2',focus:'tatoeba',blanks:['putu'],tt:[2024433,1112325]},
+{id:105,sr:'Zašto si to uradila?',en:'What did you do it for?',lv:'A2',focus:'tatoeba',blanks:['uradila'],tt:[4258336,2645658]},
+{id:106,sr:'Nema razloga za paniku.',en:'There\'s no reason to panic.',lv:'A2',focus:'tatoeba',blanks:['razloga'],tt:[4238364,4225694]},
+{id:107,sr:'Možda ti treba lopata.',en:'You may need a shovel.',lv:'A2',focus:'tatoeba',blanks:['lopata'],tt:[5024916,5011419]},
+{id:108,sr:'Dozvolite mi da objasnim.',en:'Allow me to explain.',lv:'B1',focus:'tatoeba',blanks:['Dozvolite'],tt:[4324383,3426422]},
+{id:109,sr:'Ne prilazi mojoj devojci.',en:'Stay away from my girlfriend.',lv:'B1',focus:'tatoeba',blanks:['prilazi'],tt:[4250146,4195851]},
+{id:110,sr:'Tom je podigao poštu.',en:'Tom picked up his mail.',lv:'A2',focus:'tatoeba',blanks:['podigao'],tt:[4256612,2546377]},
+{id:111,sr:'Imamo direktan pristup informacijama.',en:'We have direct access to the information.',lv:'B1',focus:'tatoeba',blanks:['informacijama'],tt:[4246589,4213855]},
+{id:112,sr:'Zamalo da zaboravim pasoš.',en:'I almost forgot my passport.',lv:'A2',focus:'tatoeba',blanks:['zaboravim'],tt:[6945611,2291615]},
 {id:113,sr:'To je zaista lepo.',en:'That\'s really beautiful.',lv:'A1',focus:'tatoeba',blanks:['zaista'],tt:[4273322,2045762]},
 {id:114,sr:'Tom nosi novi kaput.',en:'Tom is wearing a new coat.',lv:'A1',focus:'tatoeba',blanks:['kaput'],tt:[4784527,4731508]},
-{id:115,sr:'Da li si gledala?',en:'Have you been watching?',lv:'A1',focus:'tatoeba',blanks:['gledala'],tt:[4258410,2646070]},
-{id:116,sr:'Nemoj da se razvlačiš.',en:'Don\'t slouch.',lv:'A1',focus:'tatoeba',blanks:['razvlačiš'],tt:[4996834,2111903]},
-{id:117,sr:'Dođite da nas vidite.',en:'Come and see us.',lv:'A1',focus:'tatoeba',blanks:['Dođite'],tt:[4449670,2999529]},
-{id:118,sr:'Kupio sam ti ih.',en:'I bought them for you.',lv:'A1',focus:'tatoeba',blanks:['Kupio'],tt:[4251373,3150789]},
-{id:119,sr:'Šta ja to lupam?',en:'What am I saying here?',lv:'A1',focus:'tatoeba',blanks:['lupam'],tt:[6984994,5747887]},
-{id:120,sr:'Molim te, ne viči.',en:'Please don\'t shout.',lv:'A1',focus:'tatoeba',blanks:['Molim'],tt:[4983323,4940139]},
-{id:121,sr:'Svim stvarima dođe kraj.',en:'All things must pass.',lv:'A1',focus:'tatoeba',blanks:['stvarima'],tt:[4324360,3501295]},
-{id:122,sr:'Tom je opet zaspao.',en:'Tom fell back to sleep.',lv:'A1',focus:'tatoeba',blanks:['zaspao'],tt:[6938542,3177919]},
-{id:123,sr:'Ovo su korisne informacije.',en:'This is useful information.',lv:'A1',focus:'tatoeba',blanks:['informacije'],tt:[4781400,4747565]},
-{id:124,sr:'Čiji je ovo rukopis?',en:'Whose handwriting is this?',lv:'A1',focus:'tatoeba',blanks:['rukopis'],tt:[5848797,1495806]},
-{id:125,sr:'Biću u svojoj četvrti.',en:'I\'ll be in my quarters.',lv:'A1',focus:'tatoeba',blanks:['četvrti'],tt:[4258272,2546723]},
-{id:126,sr:'Hajde da saznamo zasigurno.',en:'Let\'s find out for sure.',lv:'A1',focus:'tatoeba',blanks:['zasigurno'],tt:[4273270,2007602]},
+{id:115,sr:'Da li si gledala?',en:'Have you been watching?',lv:'A2',focus:'tatoeba',blanks:['gledala'],tt:[4258410,2646070]},
+{id:116,sr:'Nemoj da se razvlačiš.',en:'Don\'t slouch.',lv:'B1',focus:'tatoeba',blanks:['razvlačiš'],tt:[4996834,2111903]},
+{id:117,sr:'Dođite da nas vidite.',en:'Come and see us.',lv:'A2',focus:'tatoeba',blanks:['Dođite'],tt:[4449670,2999529]},
+{id:118,sr:'Kupio sam ti ih.',en:'I bought them for you.',lv:'B1',focus:'tatoeba',blanks:['Kupio'],tt:[4251373,3150789]},
+{id:119,sr:'Šta ja to lupam?',en:'What am I saying here?',lv:'B1',focus:'tatoeba',blanks:['lupam'],tt:[6984994,5747887]},
+{id:120,sr:'Molim te, ne viči.',en:'Please don\'t shout.',lv:'A2',focus:'tatoeba',blanks:['Molim'],tt:[4983323,4940139]},
+{id:121,sr:'Svim stvarima dođe kraj.',en:'All things must pass.',lv:'B1',focus:'tatoeba',blanks:['stvarima'],tt:[4324360,3501295]},
+{id:122,sr:'Tom je opet zaspao.',en:'Tom fell back to sleep.',lv:'A2',focus:'tatoeba',blanks:['zaspao'],tt:[6938542,3177919]},
+{id:123,sr:'Ovo su korisne informacije.',en:'This is useful information.',lv:'A2',focus:'tatoeba',blanks:['informacije'],tt:[4781400,4747565]},
+{id:124,sr:'Čiji je ovo rukopis?',en:'Whose handwriting is this?',lv:'B1',focus:'tatoeba',blanks:['rukopis'],tt:[5848797,1495806]},
+{id:125,sr:'Biću u svojoj četvrti.',en:'I\'ll be in my quarters.',lv:'B1',focus:'tatoeba',blanks:['četvrti'],tt:[4258272,2546723]},
+{id:126,sr:'Hajde da saznamo zasigurno.',en:'Let\'s find out for sure.',lv:'B1',focus:'tatoeba',blanks:['zasigurno'],tt:[4273270,2007602]},
 {id:127,sr:'Tom nije baš fin.',en:'Tom isn\'t very nice.',lv:'A1',focus:'tatoeba',blanks:['nije'],tt:[4251014,2647484]},
-{id:128,sr:'Nije bitno gde sam.',en:'Where I am doesn\'t matter.',lv:'A1',focus:'tatoeba',blanks:['bitno'],tt:[7010385,1127852]},
+{id:128,sr:'Nije bitno gde sam.',en:'Where I am doesn\'t matter.',lv:'A2',focus:'tatoeba',blanks:['bitno'],tt:[7010385,1127852]},
 {id:129,sr:'Tom ima lepu baštu.',en:'Tom has a beautiful garden.',lv:'A1',focus:'tatoeba',blanks:['baštu'],tt:[3437130,2045811]},
-{id:130,sr:'Samo ćemo vas pratiti.',en:'We\'ll just follow you.',lv:'A1',focus:'tatoeba',blanks:['pratiti'],tt:[4253893,3311950]},
-{id:131,sr:'On joj se sviđa.',en:'She likes him.',lv:'A1',focus:'tatoeba',blanks:['sviđa'],tt:[3387263,887271]},
-{id:132,sr:'Ja sam užasan pisac.',en:'I\'m a terrible writer.',lv:'A1',focus:'tatoeba',blanks:['užasan'],tt:[4248700,4198396]},
-{id:133,sr:'Sve su životinje jednake.',en:'All animals are equal.',lv:'A1',focus:'tatoeba',blanks:['životinje'],tt:[2774968,2774903]},
-{id:134,sr:'Zašto nisi rekao nekome?',en:'Why didn\'t you tell anyone?',lv:'A1',focus:'tatoeba',blanks:['nekome'],tt:[3248583,3248577]},
-{id:135,sr:'To me mnogo razljuti.',en:'That makes me so angry.',lv:'A1',focus:'tatoeba',blanks:['razljuti'],tt:[4971964,4968245]},
-{id:136,sr:'Jesi li zauzet ovde?',en:'Are you busy here?',lv:'A1',focus:'tatoeba',blanks:['zauzet'],tt:[4371158,2648579]},
-{id:137,sr:'Čuješ li ti nešto?',en:'Do you hear something?',lv:'A1',focus:'tatoeba',blanks:['Čuješ'],tt:[6960549,953198]},
-{id:138,sr:'Nigde nije bilo sigurno.',en:'It wasn\'t safe anywhere.',lv:'A1',focus:'tatoeba',blanks:['sigurno'],tt:[4274651,2280359]},
+{id:130,sr:'Samo ćemo vas pratiti.',en:'We\'ll just follow you.',lv:'A2',focus:'tatoeba',blanks:['pratiti'],tt:[4253893,3311950]},
+{id:131,sr:'On joj se sviđa.',en:'She likes him.',lv:'A2',focus:'tatoeba',blanks:['sviđa'],tt:[3387263,887271]},
+{id:132,sr:'Ja sam užasan pisac.',en:'I\'m a terrible writer.',lv:'A2',focus:'tatoeba',blanks:['užasan'],tt:[4248700,4198396]},
+{id:133,sr:'Sve su životinje jednake.',en:'All animals are equal.',lv:'A2',focus:'tatoeba',blanks:['životinje'],tt:[2774968,2774903]},
+{id:134,sr:'Zašto nisi rekao nekome?',en:'Why didn\'t you tell anyone?',lv:'A2',focus:'tatoeba',blanks:['nekome'],tt:[3248583,3248577]},
+{id:135,sr:'To me mnogo razljuti.',en:'That makes me so angry.',lv:'B1',focus:'tatoeba',blanks:['razljuti'],tt:[4971964,4968245]},
+{id:136,sr:'Jesi li zauzet ovde?',en:'Are you busy here?',lv:'A2',focus:'tatoeba',blanks:['zauzet'],tt:[4371158,2648579]},
+{id:137,sr:'Čuješ li ti nešto?',en:'Do you hear something?',lv:'A2',focus:'tatoeba',blanks:['Čuješ'],tt:[6960549,953198]},
+{id:138,sr:'Nigde nije bilo sigurno.',en:'It wasn\'t safe anywhere.',lv:'A2',focus:'tatoeba',blanks:['sigurno'],tt:[4274651,2280359]},
 {id:139,sr:'On ima interesantnu knjigu.',en:'He has an interesting book.',lv:'A1',focus:'tatoeba',blanks:['interesantnu'],tt:[3369415,292052]},
-{id:140,sr:'U šta ti veruješ?',en:'What do you believe in?',lv:'A1',focus:'tatoeba',blanks:['veruješ'],tt:[5909470,3395892]},
-{id:141,sr:'Tom se smejao ideji.',en:'Tom laughed at the idea.',lv:'A1',focus:'tatoeba',blanks:['smejao'],tt:[4292314,2645331]},
-{id:142,sr:'Spreman sam da odgovorim.',en:'I\'m ready to respond.',lv:'A1',focus:'tatoeba',blanks:['odgovorim'],tt:[4972155,4963989]},
-{id:143,sr:'Danas ste užasno poranili.',en:'You\'re here awfully early today.',lv:'A1',focus:'tatoeba',blanks:['poranili'],tt:[5308547,5306664]},
-{id:144,sr:'Kakav jogurt najviše voliš?',en:'What kind of yogurt do you like best?',lv:'A1',focus:'tatoeba',blanks:['najviše'],tt:[4781280,4768204]},
+{id:140,sr:'U šta ti veruješ?',en:'What do you believe in?',lv:'A2',focus:'tatoeba',blanks:['veruješ'],tt:[5909470,3395892]},
+{id:141,sr:'Tom se smejao ideji.',en:'Tom laughed at the idea.',lv:'A2',focus:'tatoeba',blanks:['smejao'],tt:[4292314,2645331]},
+{id:142,sr:'Spreman sam da odgovorim.',en:'I\'m ready to respond.',lv:'A2',focus:'tatoeba',blanks:['odgovorim'],tt:[4972155,4963989]},
+{id:143,sr:'Danas ste užasno poranili.',en:'You\'re here awfully early today.',lv:'B1',focus:'tatoeba',blanks:['poranili'],tt:[5308547,5306664]},
+{id:144,sr:'Kakav jogurt najviše voliš?',en:'What kind of yogurt do you like best?',lv:'A2',focus:'tatoeba',blanks:['najviše'],tt:[4781280,4768204]},
 {id:145,sr:'Kako se ovo zove?',en:'What is it called?',lv:'A1',focus:'tatoeba',blanks:['Kako'],tt:[5843361,2648239]},
-{id:146,sr:'Tekst je jako prerađen.',en:'The text has been heavily edited.',lv:'A1',focus:'tatoeba',blanks:['prerađen'],tt:[945309,995272]},
-{id:147,sr:'Načinila sam prvi korak.',en:'I took the first step.',lv:'A1',focus:'tatoeba',blanks:['Načinila'],tt:[6991364,3134009]},
-{id:148,sr:'Ne prilazi mojoj ženi.',en:'Stay away from my woman.',lv:'A1',focus:'tatoeba',blanks:['prilazi'],tt:[4250147,4195849]},
-{id:149,sr:'Molim te skini čarape.',en:'Take off your socks, please.',lv:'A1',focus:'tatoeba',blanks:['čarape'],tt:[3292392,18086]},
-{id:150,sr:'Tom je izgubio osećaj.',en:'Tom has lost his touch.',lv:'A1',focus:'tatoeba',blanks:['izgubio'],tt:[5029129,5013015]},
-{id:151,sr:'Tom ima mračnu tajnu.',en:'Tom has a dark secret.',lv:'A1',focus:'tatoeba',blanks:['mračnu'],tt:[4251404,3164444]},
-{id:152,sr:'Mislim da svi preteruju.',en:'I think everyone\'s overreacting.',lv:'A1',focus:'tatoeba',blanks:['preteruju'],tt:[5035473,4999740]},
-{id:153,sr:'To nam puno pomaže.',en:'That helps us a lot.',lv:'A1',focus:'tatoeba',blanks:['pomaže'],tt:[4975999,4950729]},
-{id:154,sr:'Veliki dečaci ne plaču.',en:'Big boys don\'t cry.',lv:'A1',focus:'tatoeba',blanks:['Veliki'],tt:[5396762,5360596]},
-{id:155,sr:'Dogodiće se loše stvari.',en:'Bad things will happen.',lv:'A1',focus:'tatoeba',blanks:['Dogodiće'],tt:[4259815,3129309]},
-{id:156,sr:'To nije prava stvar.',en:'It\'s not the real thing.',lv:'A1',focus:'tatoeba',blanks:['prava'],tt:[4248520,4205334]},
-{id:157,sr:'Moramo to da uradimo.',en:'We have to do that.',lv:'A1',focus:'tatoeba',blanks:['uradimo'],tt:[6963508,2953664]},
-{id:158,sr:'Prevela je svoju rečenicu.',en:'She translated her own sentence.',lv:'A1',focus:'tatoeba',blanks:['rečenicu'],tt:[6926849,6593888]},
-{id:159,sr:'Važna je dobra namera.',en:'It\'s the thought that counts.',lv:'A1',focus:'tatoeba',blanks:['namera'],tt:[6928239,397055]},
+{id:146,sr:'Tekst je jako prerađen.',en:'The text has been heavily edited.',lv:'B1',focus:'tatoeba',blanks:['prerađen'],tt:[945309,995272]},
+{id:147,sr:'Načinila sam prvi korak.',en:'I took the first step.',lv:'B1',focus:'tatoeba',blanks:['Načinila'],tt:[6991364,3134009]},
+{id:148,sr:'Ne prilazi mojoj ženi.',en:'Stay away from my woman.',lv:'B1',focus:'tatoeba',blanks:['prilazi'],tt:[4250147,4195849]},
+{id:149,sr:'Molim te skini čarape.',en:'Take off your socks, please.',lv:'A2',focus:'tatoeba',blanks:['čarape'],tt:[3292392,18086]},
+{id:150,sr:'Tom je izgubio osećaj.',en:'Tom has lost his touch.',lv:'B1',focus:'tatoeba',blanks:['izgubio'],tt:[5029129,5013015]},
+{id:151,sr:'Tom ima mračnu tajnu.',en:'Tom has a dark secret.',lv:'A2',focus:'tatoeba',blanks:['mračnu'],tt:[4251404,3164444]},
+{id:152,sr:'Mislim da svi preteruju.',en:'I think everyone\'s overreacting.',lv:'A2',focus:'tatoeba',blanks:['preteruju'],tt:[5035473,4999740]},
+{id:153,sr:'To nam puno pomaže.',en:'That helps us a lot.',lv:'A2',focus:'tatoeba',blanks:['pomaže'],tt:[4975999,4950729]},
+{id:154,sr:'Veliki dečaci ne plaču.',en:'Big boys don\'t cry.',lv:'A2',focus:'tatoeba',blanks:['Veliki'],tt:[5396762,5360596]},
+{id:155,sr:'Dogodiće se loše stvari.',en:'Bad things will happen.',lv:'A2',focus:'tatoeba',blanks:['Dogodiće'],tt:[4259815,3129309]},
+{id:156,sr:'To nije prava stvar.',en:'It\'s not the real thing.',lv:'A2',focus:'tatoeba',blanks:['prava'],tt:[4248520,4205334]},
+{id:157,sr:'Moramo to da uradimo.',en:'We have to do that.',lv:'A2',focus:'tatoeba',blanks:['uradimo'],tt:[6963508,2953664]},
+{id:158,sr:'Prevela je svoju rečenicu.',en:'She translated her own sentence.',lv:'A2',focus:'tatoeba',blanks:['rečenicu'],tt:[6926849,6593888]},
+{id:159,sr:'Važna je dobra namera.',en:'It\'s the thought that counts.',lv:'A2',focus:'tatoeba',blanks:['namera'],tt:[6928239,397055]},
 {id:160,sr:'Skrenite desno na sledećem uglu.',en:'Turn right at the next corner.',lv:'A2',focus:'tatoeba',blanks:['Skrenite'],tt:[6979468,264257]},
 {id:161,sr:'Niko ne dolazi da te spase.',en:'No one is coming to save you.',lv:'A2',focus:'tatoeba',blanks:['dolazi'],tt:[3243123,3241671]},
 {id:162,sr:'Reakcija nije uvek najbolji način delovanja.',en:'Reaction is not always the best course of action.',lv:'A2',focus:'tatoeba',blanks:['delovanja'],tt:[7774260,1533758]},
@@ -2762,7 +2792,24 @@ const CLOZE_SR=[
 {id:179,lv:"A1",g:"ins",sr:"Mogu li ovo da platim karticom?",a:"karticom",en:"Can I pay for this by card?",c:"kartica",d:["karticu","kartici","kartica"],w:"means of payment → instrumental, no preposition (-a → -om)"},
 {id:180,lv:"A2",g:"ins",sr:"Platiću račun gotovinom.",a:"gotovinom",en:"I will pay the bill in cash.",c:"gotovina",d:["gotovinu","gotovini","gotovina"],w:"means of payment → instrumental, no preposition"},
 {id:181,lv:"A2",g:"ins",sr:"Idem na kafu sa Anom.",a:"Anom",en:"I am going for coffee with Ana.",c:"Ana",d:["Anu","Ane","Ani"],w:"sa meaning \"with\" → instrumental (-a → -om)"},
-{id:182,lv:"B1",g:"ins",sr:"U subotu smo bili na Adi sa prijateljima.",a:"prijateljima",en:"On Saturday we were at Ada with friends.",c:"prijatelji",d:["prijatelji","prijatelje","prijatelja"],w:"sa meaning \"with\" + plural → instrumental plural (-ima)"}
+{id:182,lv:"B1",g:"ins",sr:"U subotu smo bili na Adi sa prijateljima.",a:"prijateljima",en:"On Saturday we were at Ada with friends.",c:"prijatelji",d:["prijatelji","prijatelje","prijatelja"],w:"sa meaning \"with\" + plural → instrumental plural (-ima)"},
+// ── Short A1 beginner case starters (Dec 2026, independently reviewed) ──
+{id:183,lv:"A1",g:"ins",sr:"Idem u grad sa bratom.",a:"bratom",en:"I am going to town with my brother.",c:"brat",d:["brat","brata","bratu"],w:"sa (with) → instrumental (-om)"},
+{id:184,lv:"A1",g:"ins",sr:"Idem kući sa mamom.",a:"mamom",en:"I am going home with mom.",c:"mama",d:["mama","mamu","mami"],w:"sa (with) → instrumental (-a → -om)"},
+{id:185,lv:"A1",g:"ins",sr:"Jedem hleb sa sirom.",a:"sirom",en:"I eat bread with cheese.",c:"sir",d:["sir","sira","siru"],w:"sa (with) → instrumental (-om)"},
+{id:186,lv:"A1",g:"ins",sr:"Pijem vodu sa ledom.",a:"ledom",en:"I drink water with ice.",c:"led",d:["led","leda","ledu"],w:"sa (with) → instrumental (-om)"},
+{id:187,lv:"A1",g:"ins",sr:"Idem na posao autom.",a:"autom",en:"I go to work by car.",c:"auto",d:["auto","auta","autu"],w:"means of transport → instrumental (-om), no sa"},
+{id:188,lv:"A1",g:"ins",sr:"Pijem kafu sa Markom.",a:"Markom",en:"I am having coffee with Marko.",c:"Marko",d:["Marko","Marka","Marku"],w:"sa (with) → instrumental (-o → -om)"},
+{id:189,lv:"A1",g:"dat",sr:"Dajem poklon mami.",a:"mami",en:"I am giving a gift to mom.",c:"mama",d:["mama","mamu","mamom"],w:"to whom? → dative (-a → -i)"},
+{id:190,lv:"A1",g:"dat",sr:"Pišem poruku sestri.",a:"sestri",en:"I am writing a message to my sister.",c:"sestra",d:["sestra","sestru","sestrom"],w:"to whom? → dative (-a → -i)"},
+{id:191,lv:"A1",g:"dat",sr:"Pišem poruku bratu.",a:"bratu",en:"I am writing a message to my brother.",c:"brat",d:["brat","brata","bratom"],w:"to whom? → dative (consonant + -u)"},
+{id:192,lv:"A1",g:"dat",sr:"Šaljem poruku Marku.",a:"Marku",en:"I am sending a message to Marko.",c:"Marko",d:["Marko","Marka","Markom"],w:"to whom? → dative (-o → -u)"},
+{id:193,lv:"A1",g:"dat",sr:"Marku se sviđa Beograd.",a:"Marku",en:"Marko likes Belgrade.",c:"Marko",d:["Marko","Marka","Markom"],w:"with sviđa se, the person who likes takes dative (-o → -u)"},
+{id:194,lv:"A1",g:"dat",sr:"Ani se sviđa Srbija.",a:"Ani",en:"Ana likes Serbia.",c:"Ana",d:["Ana","Anu","Anom"],w:"with sviđa se, the person who likes takes dative (-a → -i)"},
+{id:195,lv:"A1",g:"dat",sr:"Pomažem mami u kuhinji.",a:"mami",en:"I am helping mom in the kitchen.",c:"mama",d:["mama","mamu","mamom"],w:"pomagati (to help) takes dative (-a → -i)"},
+{id:196,lv:"A1",g:"loc",sr:"On je u parku.",a:"parku",en:"He is in the park.",c:"park",d:["park","parka","parkom"],w:"u + where? → locative (consonant + -u)"},
+{id:197,lv:"A1",g:"acc",sr:"Jedem jabuku.",a:"jabuku",en:"I am eating an apple.",c:"jabuka",d:["jabuka","jabuci","jabukom"],w:"direct object → accusative (-a → -u)"},
+{id:198,lv:"A1",g:"acc",sr:"Idem u banku.",a:"banku",en:"I am going to the bank.",c:"banka",d:["banka","banci","bankom"],w:"u + where to? (motion) → accusative (-a → -u)"}
 ];
 
 // ═══════════════ SAY IT OUT LOUD (QUICK SPEAK PROMPTS, append-only ids) ═══════════════
@@ -2798,7 +2845,24 @@ const SPEAK_WARM_SR=[
 {id:29,lv:"B1",scene:"Forgetting something",en:"Say you forgot your keys at home and have to go back.",sr:"Zaboravi{o|la} sam ključeve kod kuće i moram da se vratim.",tags:["ključeve · acc pl","kod kuće · gen","da se vratim · clitic"]},
 {id:30,lv:"B1",scene:"Talking about work",en:"Say you are talking with a colleague about work, and you are satisfied with the job.",sr:"Razgovaram sa kolegom o poslu. Zadovolj{an|na} sam poslom.",tags:["sa kolegom · ins","o poslu · loc","zadovolj{an|na} + ins"]},
 {id:31,lv:"B1",scene:"Leaving town",en:"Say you gave the key to your neighbor because you are travelling to Novi Sad.",sr:"Da{o|la} sam ključ komšiji jer putujem u Novi Sad.",tags:["komšiji · dat","u Novi Sad · acc"]},
-{id:32,lv:"B1",scene:"Reacting to plans",en:"Say you do not know if you will make it, we will see tomorrow.",sr:"Ne znam da li ću stići. Videćemo sutra.",tags:["da li ću stići · fut","videćemo · merged fut"]}
+{id:32,lv:"B1",scene:"Reacting to plans",en:"Say you do not know if you will make it, we will see tomorrow.",sr:"Ne znam da li ću stići. Videćemo sutra.",tags:["da li ću stići · fut","videćemo · merged fut"]},
+// ── Starter short 2-4 word Belgrade chunks (Dec 2026, independently reviewed) ──
+{id:33,lv:"A1",tier:"starter",scene:"At a café",en:"A coffee with milk, please.",sr:"Kafu sa mlekom, molim.",hint:"Start with: Kafu sa... (sa + -om)",tags:["kafu · acc","sa mlekom · ins"]},
+{id:34,lv:"A1",tier:"starter",scene:"At a café",en:"Without sugar, thanks.",sr:"Bez šećera, hvala.",hint:"Start with: Bez... (bez + -a)",tags:["bez šećera · gen"]},
+{id:35,lv:"A1",tier:"starter",scene:"At a café",en:"The bill, please.",sr:"Račun, molim.",hint:"2 words: R..., molim.",tags:["račun · set phrase"]},
+{id:36,lv:"A1",tier:"starter",scene:"About you",en:"I live in Belgrade.",sr:"Živim u Beogradu.",hint:"Start with: Živim u... (where? → -u)",tags:["u Beogradu · loc"]},
+{id:37,lv:"A1",tier:"starter",scene:"Going out",en:"I am going to the center.",sr:"Idem u centar.",hint:"Start with: Idem u... (motion, no change)",tags:["u centar · acc"]},
+{id:38,lv:"A1",tier:"starter",scene:"Work",en:"I work from home.",sr:"Radim od kuće.",hint:"Start with: Radim od... (od + -a → -e)",tags:["od kuće · gen"]},
+{id:39,lv:"A1",tier:"starter",scene:"Being busy",en:"I don't have time.",sr:"Nemam vremena.",hint:"Start with: Nemam... (vreme + genitive)",tags:["nemam vremena · gen"]},
+{id:40,lv:"A1",tier:"starter",scene:"On the street",en:"Where is the pharmacy?",sr:"Gde je apoteka?",hint:"Start with: Gde je...",tags:["gde je + nom"]},
+{id:41,lv:"A1",tier:"starter",scene:"When stuck",en:"Excuse me, I don't understand. (formal)",sr:"Izvinite, ne razumem.",hint:"Start with: Izvinite...",tags:["izvinite · vi (formal)"]},
+{id:42,lv:"A1",tier:"starter",scene:"When stuck",en:"Slower, please. (formal)",sr:"Sporije, molim vas.",hint:"Start with: Sporije...",tags:["molim vas · formal"]},
+{id:43,lv:"A1",tier:"starter",scene:"With family",en:"I am going with my sister.",sr:"Idem sa sestrom.",hint:"Start with: Idem sa... (sestra → -om)",tags:["sa sestrom · ins"]},
+{id:44,lv:"A1",tier:"starter",scene:"How you feel",en:"I am a little tired.",sr:"Malo sam umor{an|na}.",hint:"Start with: Malo sam...",tags:["sam · 2nd place","umor{an|na} · gender"]},
+{id:45,lv:"A1",tier:"starter",scene:"Everyday",en:"I am drinking water.",sr:"Pijem vodu.",hint:"Start with: Pijem... (voda → -u)",tags:["vodu · acc"]},
+{id:46,lv:"A1",tier:"starter",scene:"Health",en:"I am going to the doctor's.",sr:"Idem kod lekara.",hint:"Start with: Idem kod... (kod + -a)",tags:["kod lekara · gen"]},
+{id:47,lv:"A1",tier:"starter",scene:"Saying bye",en:"See you tomorrow!",sr:"Vidimo se sutra!",hint:"Start with: Vidimo...",tags:["vidimo se · set phrase"]},
+{id:48,lv:"A1",tier:"starter",scene:"Paying",en:"I will pay by card.",sr:"Platiću karticom.",hint:"Start with: Platiću... (kartica → -om)",tags:["platiću · fut","karticom · ins"]}
 ];
 
 // ═══════════════ LANGUAGE SYSTEM ═══════════════
@@ -3498,7 +3562,7 @@ function getStateData(){
     completed:st.completed,ws:st.ws,hearts:st.hearts,fc:st.fc,firsts:st.firsts,uacc:st.uacc,
     fcNewToday:st.fcNewToday,fcReviewedToday:st.fcReviewedToday,fcNewDate:st.fcNewDate,fcNewLimit:st.fcNewLimit,fcSourceMode:st.fcSourceMode,
     sentDoneToday:st.sentDoneToday,sentDoneDate:st.sentDoneDate,
-    vbTense:st.vbTense,clozeMode:st.clozeMode,readDone:st.readDone,today:st.today,czFocus:st.czFocus,czg:st.czg,voiceAuto:st.voiceAuto,fcAlgo:st.fcAlgo,fcCatchupSkip:st.fcCatchupSkip,savedAt:st.savedAt,gender:st.gender,speak:st.speak,spWarm:st.spWarm};
+    vbTense:st.vbTense,clozeMode:st.clozeMode,readDone:st.readDone,today:st.today,czFocus:st.czFocus,czLv:st.czLv,czStep:st.czStep,czg:st.czg,qsLv:st.qsLv,spWarm:st.spWarm,voiceAuto:st.voiceAuto,fcAlgo:st.fcAlgo,fcCatchupSkip:st.fcCatchupSkip,savedAt:st.savedAt,gender:st.gender,speak:st.speak};
 }
 function applyStateData(p){
   st.elo=p.elo||1000;st.xp=p.xp||0;st.streak=p.streak||0;st.lastDate=p.lastDate||null;
@@ -3509,7 +3573,10 @@ function applyStateData(p){
   st.fcSourceMode=p.fcSourceMode||'all';
   st.sentDoneToday=p.sentDoneToday||[];st.sentDoneDate=p.sentDoneDate||'';
   st.vbTense=['past','future'].includes(p.vbTense)?p.vbTense:'present';st.clozeMode=p.clozeMode==='type'?'type':'tap';
-  st.czFocus=['cases','verbs','future'].includes(p.czFocus)?p.czFocus:'mixed';
+  st.czFocus=['loc','acc','ins','gen','dat','cases','verbs','future','mixed'].includes(p.czFocus)?p.czFocus:'loc';
+  st.czLv=['A1','A2','all'].includes(p.czLv)?p.czLv:'A1';
+  st.czStep=['loc','acc','ins','gen','dat','cases'].includes(p.czStep)?p.czStep:'loc';
+  st.qsLv=['starter','everyday','stretch'].includes(p.qsLv)?p.qsLv:'starter';
   st.czg=(p.czg&&typeof p.czg==='object')?p.czg:{};
   st.spWarm=(p.spWarm&&typeof p.spWarm==='object')?p.spWarm:{};
   st.voiceAuto=p.voiceAuto!==false;
@@ -3561,6 +3628,7 @@ function _mergeState(nw,old){
   maxMap('ws',v=>(v&&v.s)||0);
   maxMap('czg',v=>(v&&v.n)||0);
   maxMap('spWarm',v=>(v&&v.n)||0);
+  ['czLv','czStep','qsLv'].forEach(k=>{if(!d[k]&&old[k]){d[k]=old[k];changed=true;}});
   // Speaking sessions and the mistakes log only grow: keep both copies' entries
   if(old.speak){
     d.speak=d.speak||{rate:0.85,eng:true,sessions:[],mistakes:[]};
@@ -3916,13 +3984,13 @@ async function fbGetPendingRequests(){
 // ═══════════════ STATE ═══════════════
 let st={elo:1000,xp:0,streak:0,lastDate:null,hearts:5,completed:[],ws:{},fc:{},uacc:{},
   fcNewToday:0,fcReviewedToday:0,fcNewDate:'',fcNewLimit:10,fcSourceMode:'all',
-  vbTense:'present',clozeMode:'tap',readDone:[],today:{d:'',m:0,c:0,r:0,s:0,v:0,xp:0},czFocus:'mixed',czg:{},spWarm:{},voiceAuto:true,fcAlgo:2,fcCatchupSkip:'',savedAt:0,gender:'',speak:{rate:0.85,eng:true,sessions:[],mistakes:[]},
+  vbTense:'present',clozeMode:'tap',readDone:[],today:{d:'',m:0,c:0,r:0,s:0,v:0,xp:0},czFocus:'loc',czLv:'A1',czStep:'loc',czg:{},qsLv:'starter',spWarm:{},voiceAuto:true,fcAlgo:2,fcCatchupSkip:'',savedAt:0,gender:'',speak:{rate:0.85,eng:true,sessions:[],mistakes:[]},
   firsts:{lesson:false,flashcard:false,verb:false,caseDrill:false,keepGoing:false},
   unit:null,ei:0,exs:[],lxp:0,lcor:0,ltot:0,lelo:0,selIdx:-1,answered:false,matchSt:null,wbAns:[],wbUsed:null,
   fcCards:[],fcIdx:0,fcFlipped:false,fcReviewed:0,fcAgainCount:0,fcCorrectCount:0,
   vbVerbs:[],vbIdx:0,vbPhase:1,vbCorrect:0,vbTotal:0,
   grammarMode:'verbs',csNouns:[],csIdx:0,csPhase:1,csSentIdx:0,csCorrect:0,csTotal:0,
-  sentLv:'all',sentList:[],sentIdx:0,sentCorrect:0,sentTotal:0,sentDoneToday:[],sentDoneDate:''};
+  sentLv:'A1',sentList:[],sentIdx:0,sentCorrect:0,sentTotal:0,sentDoneToday:[],sentDoneDate:''};
 
 function load(){try{
   // Migrate old single-language key to new per-language format
@@ -4746,13 +4814,78 @@ function czItems(){
   _CZ_ITEMS=items;_CZ_LANG=curLang;
   return items;
 }
-// Levels a learner is ready for, from how much vocabulary they have reviewed
-function czLevelsAllowed(){const n=learnedWordCount();return n<150?['A1']:n<400?['A1','A2']:['A1','A2','B1','B2','C1'];}
+// Cloze difficulty level: defaults to Beginner (A1) so learners aren't thrown
+// into B1 grammar just because they have reviewed flashcards.
+function czLevelsAllowed(){
+  const lv=st.czLv||'A1';
+  return lv==='all'?['A1','A2','B1','B2','C1']:lv==='A2'?['A1','A2']:['A1'];
+}
+function czLvLabel(lv){return lv==='all'?'All levels':lv==='A2'?'Everyday':'Beginner';}
+
+// Guided 5-step Case Ladder (teach one trigger at a time before mixing)
+const CASE_STEPS=[
+  {id:'loc',step:1,short:'Where? (u / na)',title:'Where is it? (u / na)',name:'Locative',
+   desc:'Saying where something is (no movement).',
+   trigger:'After u (in) or na (on, at) when saying where something is.',
+   rules:['Ends in -a → change to -i (škola → u školi)','Ends in consonant / -o / -e → add -u (Beograd → u Beogradu, sto → na stolu)'],
+   hint:'Where is it? (u / na + location) · -a → -i · consonant / -o / -e → -u'},
+  {id:'acc',step:2,short:'What / Where to?',title:'What / Where to? (Accusative)',name:'Accusative',
+   desc:'What you eat, drink, read, or where you are going to.',
+   trigger:'Direct object of a verb, or u / na when moving somewhere.',
+   rules:['Ends in -a → change to -u (kafa → kafu, škola → u školu)','Things stay the same (sto, film); male people add -a (brat → brata)'],
+   hint:'Direct object or moving to (u / na) · -a → -u · things stay the same · male person → -a'},
+  {id:'ins',step:3,short:'With (sa) / By',title:'With (sa) & By (Instrumental)',name:'Instrumental',
+   desc:'With someone or something, or how you travel and pay.',
+   trigger:'After sa (with), or how you travel / pay (no sa needed).',
+   rules:['Most nouns take -om (mleko → sa mlekom, sestra → sa sestrom, kartica → karticom)','Drop -a or -o first, then add -om (mama → mamom, auto → autom)'],
+   hint:'With (sa) or transport/payment · usually ends in -om (-a / -o → -om)'},
+  {id:'gen',step:4,short:'Without / From / At',title:'Without, From & At (Genitive)',name:'Genitive',
+   desc:'After bez, iz, od, kod, nema, and amounts.',
+   trigger:'After bez (without), iz / od (from), kod (at someone\'s), nema (no/none), or quantities.',
+   rules:['Ends in -a → change to -e (kuća → od kuće, voda → čašu vode)','Ends in consonant / -o → change to -a (šećer → bez šećera, lekar → kod lekara)'],
+   hint:'After bez / iz / od / kod / nema / amounts · -a → -e · consonant / -o → -a'},
+  {id:'dat',step:5,short:'To whom? / Likes',title:'To whom? & Likes (Dative)',name:'Dative',
+   desc:'Giving, writing, helping, or who likes something.',
+   trigger:'"To someone" (give, write, send, help) or the person in "sviđa se" (likes).',
+   rules:['Ends in -a → change to -i (mama → mami, Ana → Ani)','Ends in consonant / -o → change to -u (brat → bratu, Marko → Marku)'],
+   hint:'To whom? or who likes (sviđa se) · -a → -i · consonant / -o → -u'},
+  {id:'cases',step:6,short:'Mix all cases',title:'Mix all cases',name:'All cases',
+   desc:'Combine all five case triggers in one round.',
+   trigger:'Spot the trigger word first (u/na, sa, bez/od/kod, or to whom), then pick the ending.',
+   rules:['Where? u/na → -i / -u · What / motion → -u / same','With (sa) → -om · Without/from → -e / -a · To whom → -i / -u'],
+   hint:'Spot the trigger word first (u/na, sa, bez/od/kod, or direct object) to pick the case.'}
+];
+function currentCaseStep(){
+  const id=st.czStep||'loc';
+  return CASE_STEPS.find(x=>x.id===id)||CASE_STEPS[0];
+}
+function caseStepStats(stepId){
+  const allowed=czLevelsAllowed();
+  const keys=CZ_GROUPS[stepId]||[stepId];
+  const pool=czGrammarItems().filter(it=>keys.includes(it.g)&&allowed.includes(it.lv));
+  const use=pool.length?pool:czGrammarItems().filter(it=>keys.includes(it.g));
+  let ok=0;
+  use.forEach(it=>{const r=(st.czg||{})[it.src];if(r&&r.ok>=1)ok++;});
+  return{ok,tot:use.length};
+}
+function czHintText(it){
+  if(it.g){
+    const step=CASE_STEPS.find(x=>x.id===it.g);
+    if(step)return step.hint;
+    if(it.why){
+      const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const masked=it.why.replace(new RegExp(escRe(it.answer),'gi'),'___');
+      return masked;
+    }
+  }
+  const a=it.answer||'';
+  return a?'Starts with "'+a.slice(0,Math.min(2,a.length))+'…" ('+a.length+' letters)':'Look at the English meaning above.';
+}
 
 // Grammar items (CLOZE_SR) in the same shape as the vocabulary items, plus
 // g (grammar tag), cue, own wrong options and the rule line.
 const CZ_TAG_LABEL={loc:'locative',acc:'accusative',gen:'genitive',dat:'dative',ins:'instrumental',voc:'vocative',past:'past tense',asp:'aspect',fut:'future'};
-const CZ_GROUPS={cases:['loc','acc','gen','dat','ins','voc'],verbs:['past','asp'],future:['fut']};
+const CZ_GROUPS={loc:['loc'],acc:['acc'],ins:['ins'],gen:['gen'],dat:['dat'],cases:['loc','acc','gen','dat','ins','voc'],verbs:['past','asp'],future:['fut']};
 let _CZG_ITEMS=null,_CZG_LANG=null;
 function czGrammarItems(){
   if(_CZG_ITEMS&&_CZG_LANG===curLang)return _CZG_ITEMS;
@@ -4791,12 +4924,20 @@ function _czSample(pool,n,weightFn,used){
   }
   return out;
 }
-// focus: 'mixed' (about 60% grammar, the rest vocabulary in context),
-// 'cases', 'verbs' (past & aspect) or 'future'. Level-gated, widening to the
-// whole group when too few items are at the learner's level.
+// focus: single case ('loc','acc','ins','gen','dat'), 'cases', 'verbs', 'future',
+// or 'mixed'. Respects st.czLv ('A1' Beginner, 'A2' Everyday, 'all') and widens
+// gently one level at a time only if a pool is smaller than k.
 function buildClozeSession(n,focus){
   const allowed=czLevelsAllowed();
-  const atLevel=(pool,k)=>{const lv=pool.filter(it=>allowed.includes(it.lv));return lv.length>=k?lv:pool;};
+  const atLevel=(pool,k)=>{
+    const lv=pool.filter(it=>allowed.includes(it.lv));
+    if(lv.length>=k)return lv;
+    if(!allowed.includes('A2')){
+      const a12=pool.filter(it=>it.lv==='A1'||it.lv==='A2');
+      if(a12.length>=k)return a12;
+    }
+    return lv.length?lv:pool;
+  };
   const gram=czGrammarItems();
   if(focus&&focus!=='mixed'&&CZ_GROUPS[focus]){
     const pool=gram.filter(it=>CZ_GROUPS[focus].includes(it.g));
@@ -4962,7 +5103,8 @@ renderToday(){
   const dueN=bd.all.length;
   const doneCount=(t.c?1:0)+(t.s?1:0)+(t.v?1:0);
   const r=18,circ=2*Math.PI*r,pct=doneCount===0?0.08:doneCount/3,off=circ*(1-pct);
-  const shakyCases=Object.entries(st.czg||{}).filter(([,v])=>v&&v.n&&v.ok===0).length;
+  const step=currentCaseStep();
+  const lvLbl=czLvLabel(st.czLv||'A1');
   const nextStep=pathNext();
   let h='';
   if(st._fcRepaired){
@@ -4978,34 +5120,44 @@ renderToday(){
     h+='<div class="fc-backlog-btns"><button class="fc-backlog-go" onclick="S.smoothBacklog()">Spread over '+days+' day'+(days!==1?'s':'')+'</button><button class="fc-backlog-skip" onclick="S.hideBacklog()">Keep all due</button></div>';
     h+='</div>';
   }
-  // 1. Belgrade Dusk Hero: Cases in real sentences
+  // 1. Belgrade Dusk Hero: Guided Case Step (one pattern at a time + rule guide + hints)
   h+='<div class="td-hero">'+this._belgradeHeroSvg()+'<div class="td-hero-in">';
-  h+='<div class="td-hero-top"><span class="td-pill'+(t.c?' done':'')+'">'+(t.c?'✓ Done today':'Step 1 · 2 min')+'</span>';
-  h+='<span class="td-hero-meta">'+(shakyCases?shakyCases+' rule'+(shakyCases!==1?'s':'')+' to revisit':'Cases focus')+'</span></div>';
-  h+='<div class="td-hero-t">Cases in real sentences</div>';
-  h+='<div class="td-hero-d">Train instrumental, locative, genitive and dative reflexes in 10 quick taps.</div>';
-  h+='<button class="td-hero-btn" onclick="S.startClozeSession(10,\'cases\')">'+(t.c?'Practice 10 more →':'Start 10 sentences →')+'</button>';
+  h+='<div class="td-hero-top"><span class="td-pill'+(t.c?' done':'')+'">'+(t.c?'✓ Done today':step.step<=5?'Step '+step.step+' of 5':'Mix round')+'</span>';
+  h+='<span class="td-hero-meta">'+esc(lvLbl)+' · 6 short taps</span></div>';
+  h+='<div class="td-hero-t">'+esc(step.title)+'</div>';
+  h+='<div class="td-hero-d">'+esc(step.desc)+' Quick rule card first, hints anytime.</div>';
+  h+='<button class="td-hero-btn" onclick="S.startClozeSession(6,\''+step.id+'\')">'+(t.c?'Practice 6 more →':'Start 6 sentences →')+'</button>';
+  h+='<button class="td-hero-link" onclick="S.setLearnMode(\'cloze\')">Pick another case or level ›</button>';
   h+='</div></div>';
 
   // 2. Daily Rhythm Ring Card
   h+='<button class="td-card td-ring-card" onclick="S.goProgress()">';
   h+='<div class="td-ring-wrap"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="rgba(255,240,225,.1)" stroke-width="4.5"/><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="'+(doneCount===3?'var(--green)':'var(--accent)')+'" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><span class="td-ring-num">'+doneCount+'/3</span></div>';
   h+='<div style="flex:1;min-width:0"><div class="td-t">'+(doneCount===3?'All done for today!':'8-minute daily rhythm')+'</div>';
-  h+='<div class="td-s">'+(doneCount===3?'Odlično! Streak safe · +'+(t.xp||0)+' XP today':'Cases, speaking, and a light vocab touch · +'+(t.xp||0)+' XP today')+'</div></div>';
+  h+='<div class="td-s">'+(doneCount===3?'Odlično! Streak safe · +'+(t.xp||0)+' XP today':'One case step, short speaking lines, light vocab · +'+(t.xp||0)+' XP')+'</div></div>';
   h+='<span class="pr-ar">›</span></button>';
 
-  // 3. Speak Out Loud Card
+  // 3. Speak Out Loud Card (Starter 2-4 word lines by default + hints)
+  const qsTier=st.qsLv||'starter';
+  const qsDesc=qsTier==='starter'?'Starter · short 2 to 4 word lines with hints':qsTier==='everyday'?'Everyday · full Belgrade sentences with hints':'Stretch · longer B1 sentences with hints';
   h+='<div class="td-card"><div class="td-row"><div class="td-row-left"><div class="td-ic gold">🎙️</div><div style="min-width:0">';
-  h+='<div class="td-t">Speak out loud</div><div class="td-s">Say real Belgrade lines before checking</div></div></div>';
-  h+='<span class="td-tag'+(t.s?' done':'')+'">'+(t.s?'Done ✓':'3 min')+'</span></div>';
+  h+='<div class="td-t">Speak out loud</div><div class="td-s">'+esc(qsDesc)+'</div></div></div>';
+  h+='<span class="td-tag'+(t.s?' done':'')+'">'+(t.s?'Done ✓':'2 min')+'</span></div>';
   if(TUTOR_URL){
     h+='<div class="td-btns"><button class="td-btn-ok" onclick="S.startQuickSpeak(5)">Quick warm-up</button><button class="td-btn-soft" onclick="S.openSpeaking()">AI Voice Tutor</button></div>';
   }else{
-    h+='<div class="td-btns one"><button class="td-btn-ok" onclick="S.startQuickSpeak(5)">'+(t.s?'Do 5 more prompts':'Start quick warm-up · 5 prompts')+'</button></div>';
+    h+='<div class="td-btns one"><button class="td-btn-ok" onclick="S.startQuickSpeak(5)">'+(t.s?'Do 5 more lines':'Start 5 short lines')+'</button></div>';
   }
   h+='</div>';
 
-  // 4. Quick Vocab Review Card
+  // 4. Guided Conversation Path Lesson (promoted above flashcards as the gentlest walkthrough)
+  if(nextStep){
+    h+='<button class="td-card td-path" onclick="S.startL('+nextStep.id+')"><div class="td-row-left"><div class="td-ic ok">'+nextStep.ic+'</div><div style="min-width:0">';
+    h+='<div class="td-path-eyebrow">Guided Lesson · Stage '+nextStep.stage+'</div>';
+    h+='<div class="td-t">'+esc(nextStep.t)+'</div><div class="td-s">Short dialogue, plain tip &amp; gentle practice</div></div></div><span class="pr-ar">›</span></button>';
+  }
+
+  // 5. Quick Vocab Review Card
   const lim=fcNewLimit();
   const vocabSub=dueN>0?(dueN+' due · '+(lim===0?'new paused':'cap '+lim+'/day')):'All caught up · '+(lim===0?'new paused':'cap '+lim+'/day');
   const vocabAction=dueN>0?'S.startFcSession()':'S.setLearnMode(\'flashcards\')';
@@ -5013,12 +5165,6 @@ renderToday(){
   h+='<div class="td-t">Quick vocab review</div><div class="td-s">'+esc(vocabSub)+'</div></div></div>';
   h+='<button class="td-btn-soft'+(t.v?' done':'')+'" onclick="'+vocabAction+'">'+(t.v?'Done ✓':dueN>0?'Review':'Open')+'</button></div></div>';
 
-  // 5. Continue Conversation Path Teaser
-  if(nextStep){
-    h+='<button class="td-card td-path" onclick="S.startL('+nextStep.id+')"><div class="td-row-left"><div class="td-ic ok">'+nextStep.ic+'</div><div style="min-width:0">';
-    h+='<div class="td-path-eyebrow">Next on Path · Stage '+nextStep.stage+'</div>';
-    h+='<div class="td-t">'+esc(nextStep.t)+'</div><div class="td-s">'+esc(nextStep.d)+'</div></div></div><span class="pr-ar">›</span></button>';
-  }
   el.innerHTML=h;
 },
 
@@ -5081,10 +5227,25 @@ openSettingsSheet(){
 },
 
 // ═══ SAY IT OUT LOUD (QUICK SPEAK WARM-UP) ═══
+_qsTierOf(p){return p.tier||(p.lv==='B1'?'stretch':'everyday');},
+_qsHintText(it){
+  if(it.hint)return it.hint;
+  const words=(it.sr||'').split(/\s+/).filter(Boolean);
+  const lead=words.slice(0,Math.min(2,Math.max(1,words.length-2))).join(' ');
+  return lead?'Start with: "'+lead+'…"':'Try saying it one short chunk at a time.';
+},
+setQsLv(lv){
+  st.qsLv=['starter','everyday','stretch'].includes(lv)?lv:'starter';
+  save();
+  this.startQuickSpeak(5);
+},
 buildQuickSpeakSession(n){
   n=n||5;
+  const tier=st.qsLv||'starter';
   const rec=st.spWarm||{};
-  const scored=SPEAK_WARM_SR.map(p=>{
+  const pool=SPEAK_WARM_SR.filter(p=>this._qsTierOf(p)===tier);
+  const use=pool.length?pool:SPEAK_WARM_SR;
+  const scored=use.map(p=>{
     const r=rec[p.id];
     const pri=!r?2:(r.ok===0?4:1);
     return{p,pri,last:(r&&r.last)||0,rnd:Math.random()};
@@ -5095,17 +5256,31 @@ buildQuickSpeakSession(n){
 startQuickSpeak(n){
   sCl();
   const items=this.buildQuickSpeakSession(n||5);if(!items.length)return;
-  st.qsItems=items;st.qsIdx=0;st.qsSmooth=0;st.qsTotal=0;st.qsRevealed=false;
+  st.qsItems=items;st.qsIdx=0;st.qsSmooth=0;st.qsTotal=0;st.qsRevealed=false;st.qsHintShown=false;
   this.goScr('quick-speak');
   this.renderQuickSpeak();
 },
 renderQuickSpeak(){
   if(st.qsIdx>=st.qsItems.length){this.finishQuickSpeak();return;}
   const it=st.qsItems[st.qsIdx];
+  const tier=st.qsLv||'starter';
   document.getElementById('qs-count').textContent='Say it out loud · '+(st.qsIdx+1)+' / '+st.qsItems.length;
-  let h='<div style="display:flex;flex-direction:column;gap:14px">';
+  let h='<div style="display:flex;flex-direction:column;gap:12px">';
+  h+='<div class="qs-tiers">';
+  [['starter','Starter'],['everyday','Everyday'],['stretch','Stretch']].forEach(([k,l])=>{
+    h+='<button class="qs-tier'+(tier===k?' on':'')+'" onclick="S.setQsLv(\''+k+'\')">'+l+'</button>';
+  });
+  h+='</div>';
   h+='<div class="qs-scene">'+esc(it.lv)+' · '+esc(it.scene)+'</div>';
-  h+='<div class="qs-card"><div class="qs-eyebrow">Say this in Serbian</div><div class="qs-prompt">'+esc(it.en)+'</div><div class="qs-sub">Say it out loud before tapping reveal.</div></div>';
+  h+='<div class="qs-card"><div class="qs-eyebrow">Say this in Serbian</div><div class="qs-prompt">'+esc(it.en)+'</div><div class="qs-sub">Say it out loud first, then tap reveal.</div>';
+  if(!st.qsRevealed){
+    if(st.qsHintShown){
+      h+='<div class="cz-hint-box">💡 '+esc(this._qsHintText(it))+'</div>';
+    }else{
+      h+='<button class="cz-hint-btn" onclick="S.qsShowHint()">💡 Need a hint?</button>';
+    }
+  }
+  h+='</div>';
   if(st.qsRevealed){
     h+='<div class="qs-reveal"><div class="qs-rev-lbl">Natural Belgrade Serbian</div><div class="qs-sr">'+esc(it.sr)+' '+spkBtn(it.sr,'sr','spk-sm')+'</div>';
     if(it.tags&&it.tags.length)h+='<div class="qs-tags">'+it.tags.map(t=>'<span class="qs-tag">'+esc(t)+'</span>').join('')+'</div>';
@@ -5121,6 +5296,10 @@ renderQuickSpeak(){
   document.getElementById('qs-body').innerHTML=h;
   if(st.qsRevealed&&voiceAuto())voicePlay(it.sr);
 },
+qsShowHint(){
+  st.qsHintShown=true;sCl();haptic('tap');
+  this.renderQuickSpeak();
+},
 qsReveal(){
   st.qsRevealed=true;sCl();haptic('light');
   this.renderQuickSpeak();
@@ -5131,7 +5310,7 @@ qsRate(smooth){
   const r=st.spWarm[it.id]||{n:0,ok:0,last:0};
   st.spWarm[it.id]={n:(r.n||0)+1,ok:smooth?(r.ok||0)+1:0,last:Date.now()};
   st.qsTotal++;if(smooth){st.qsSmooth++;sOk();haptic('success');}else{sCl();haptic('tap');}
-  st.qsIdx++;st.qsRevealed=false;
+  st.qsIdx++;st.qsRevealed=false;st.qsHintShown=false;
   save();
   this.renderQuickSpeak();
 },
@@ -5141,14 +5320,19 @@ finishQuickSpeak(){
   if(st.qsTotal>0){addXp(15);markToday('s');save();}
   const el=document.getElementById('qs-body');
   const pct=st.qsTotal>0?Math.round(st.qsSmooth/st.qsTotal*100):0;
+  const tier=st.qsLv||'starter';
+  const nextTier=tier==='starter'?'everyday':tier==='everyday'?'stretch':null;
+  const nextLbl=nextTier==='everyday'?'Try Everyday lines →':'Try Stretch (B1) →';
   let h='<div class="done-wrap">';
-  h+=zekaHtml(pct>=80?'Bravo! That is how speaking stops freezing up.':pct>=50?'Nice warm-up. The lines you stumbled on will come back first.':'Every time you say it out loud it gets easier. Try those again tomorrow.');
+  h+=zekaHtml(pct>=80?'Bravo! Saying short lines out loud is how freezing disappears.':pct>=50?'Nice warm-up. The lines you stumbled on will come back first.':'Every time you say it out loud it gets easier. Hints are always there.');
   h+='<div class="done-title">Warm-up Complete!</div>';
   h+='<div class="done-stats">';
   h+='<div class="done-stat"><div class="done-stat-v" style="color:var(--green)">'+st.qsSmooth+'/'+st.qsTotal+'</div><div class="done-stat-l">SMOOTH</div></div>';
   h+='<div class="done-stat"><div class="done-stat-v" style="color:var(--gold)">+15</div><div class="done-stat-l">XP</div></div>';
   h+='</div>';
-  h+='<div class="done-btns"><button class="btn-cta" onclick="S.startQuickSpeak(5)">5 more prompts</button><button class="btn-soft" onclick="S.exitQuickSpeak()">Back to Today</button></div>';
+  h+='<div class="done-btns"><button class="btn-cta" onclick="S.startQuickSpeak(5)">5 more lines</button>';
+  if(nextTier&&pct>=80)h+='<button class="btn-soft" onclick="S.setQsLv(\''+nextTier+'\')">'+nextLbl+'</button>';
+  h+='<button class="btn-soft" onclick="S.exitQuickSpeak()">Back to Today</button></div>';
   h+='</div>';
   el.innerHTML=h;
   if(streakHit)setTimeout(()=>showStreakMilestone(streakHit),600);
@@ -6028,9 +6212,12 @@ finishCaseSession(){
 
 // ═══════════════ SENTENCES ═══════════════
 _sentDailyIdx(){
-  // Deterministic daily pick: day-of-epoch modulo bank size
+  // Deterministic daily pick from approachable A1/A2 sentences
   if(!SENTENCES.length)return -1;
+  const easy=[];
+  SENTENCES.forEach((s,i)=>{if(s.lv==='A1'||s.lv==='A2')easy.push(i);});
   const daysSinceEpoch=Math.floor(Date.now()/86400000);
+  if(easy.length)return easy[daysSinceEpoch%easy.length];
   return daysSinceEpoch%SENTENCES.length;
 },
 
@@ -6436,37 +6623,66 @@ renderClozeHome(){
   const el=document.getElementById('cloze-home');
   if(curLang!=='sr'){el.innerHTML='<div class="empty-state">'+zekaHtml('Cloze is only available for Serbian right now.')+'</div>';return;}
   const items=czItems(),gram=czGrammarItems();
-  const mode=st.clozeMode||'tap',focus=st.czFocus||'mixed';
-  let h='<div class="cz-hero"><div class="cz-hero-i">✏️</div><div class="cz-hero-t">Cloze</div>';
-  h+='<div class="cz-hero-d">A Serbian sentence with one word missing. Case endings, verb forms and prepositions — the parts a flashcard can\'t test.</div>';
-  h+='<div class="cz-hero-n">'+gram.length+' grammar sentences · '+items.length+' vocabulary sentences</div></div>';
+  const mode=st.clozeMode||'tap',focus=st.czFocus||st.czStep||'loc',lv=st.czLv||'A1';
+  let h='<div class="cz-hero" style="padding:8px 4px 4px"><div class="cz-hero-t">Cases &amp; Grammar</div>';
+  h+='<div class="cz-hero-d">Learn one case pattern at a time with a quick rule card and hints whenever you need them.</div></div>';
+
+  // Difficulty switcher (Beginner A1 default)
+  h+='<div class="cz-lv-row">';
+  [['A1','Beginner · A1'],['A2','Everyday · A1-A2'],['all','All · A1-B1']].forEach(([k,l])=>{
+    h+='<button class="cz-lv-btn'+(lv===k?' on':'')+'" onclick="S.setClozeLv(\''+k+'\')">'+l+'</button>';
+  });
+  h+='</div>';
+
+  // Guided 5-step Case Ladder + Mix
+  h+='<div class="cz-steps">';
+  CASE_STEPS.forEach(step=>{
+    const stat=caseStepStats(step.id);
+    const active=focus===step.id;
+    const done=stat.tot>0&&stat.ok>=Math.min(5,stat.tot);
+    h+='<button class="cz-step-row'+(active?' act':'')+(done?' done':'')+'" onclick="S.pickCaseStep(\''+step.id+'\')">';
+    h+='<div class="cz-step-num">'+(done?'✓':step.step)+'</div>';
+    h+='<div class="cz-step-b"><div class="cz-step-t">'+esc(step.short)+'</div><div class="cz-step-s">'+esc(step.desc)+'</div></div>';
+    h+='<span class="cz-step-meta">'+stat.ok+'/'+stat.tot+'</span></button>';
+  });
+  h+='</div>';
+
+  // More grammar groups
   const inGroup=k=>gram.filter(it=>CZ_GROUPS[k].includes(it.g)).length;
-  h+='<div class="sent-lv-row cz-focus">';
-  [['mixed','Mixed',gram.length+items.length],['cases','Cases',inGroup('cases')],['verbs','Past & aspect',inGroup('verbs')],['future','Future',inGroup('future')]].forEach(([k,l,c])=>{
+  h+='<div class="sent-lv-row cz-focus" style="margin-top:14px">';
+  [['verbs','Past & aspect',inGroup('verbs')],['future','Future',inGroup('future')],['mixed','Mixed all',gram.length+items.length]].forEach(([k,l,c])=>{
     h+='<button class="sent-lv-chip'+(focus===k?' act':'')+'" onclick="S.setClozeFocus(\''+k+'\')">'+l+'<span class="sent-lv-n">'+c+'</span></button>';
   });
   h+='</div>';
-  const seen=Object.keys(st.czg||{}).filter(k=>(st.czg[k]||{}).n).length;
-  const shaky=Object.keys(st.czg||{}).filter(k=>(st.czg[k]||{}).n&&st.czg[k].ok===0).length;
-  if(seen)h+='<div class="cz-hero-n" style="margin-top:8px">'+seen+' grammar sentences practiced'+(shaky?' · '+shaky+' to revisit':'')+'</div>';
+
   h+='<div class="cz-mode"><span class="cz-mode-l">Answer by</span><div class="seg-toggle" style="margin:0;flex:1;max-width:220px">';
   h+='<button class="seg-btn'+(mode==='tap'?' seg-active':'')+'" onclick="S.setClozeMode(\'tap\')">Tapping</button>';
   h+='<button class="seg-btn'+(mode==='type'?' seg-active':'')+'" onclick="S.setClozeMode(\'type\')">Typing</button></div></div>';
-  h+='<div style="text-align:center;margin-top:20px">';
-  h+='<div style="font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-bottom:10px">Start a round</div>';
-  h+='<div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px">';
-  [5,10,15].forEach(n=>{
-    h+='<button style="padding:10px 20px;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;color:#fff;background:rgba(255,255,255,.12)" onclick="S.startClozeSession('+n+')">'+n+' sentences</button>';
+  h+='<div style="text-align:center;margin-top:16px">';
+  h+='<button class="cz-start" onclick="S.startClozeSession(6,\''+focus+'\')">Start · 6 sentences</button>';
+  h+='<div style="display:flex;gap:8px;justify-content:center;margin-top:10px">';
+  [6,10,15].forEach(n=>{
+    h+='<button style="padding:9px 16px;border:1px solid var(--divider);border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text-2);background:var(--surface)" onclick="S.startClozeSession('+n+',\''+focus+'\')">'+n+' sentences</button>';
   });
-  h+='</div>';
-  h+='<button class="cz-start" onclick="S.startClozeSession(10)">Start · 10 sentences</button>';
-  h+='</div>';
-  h+='<div class="cz-note">Miss a word you already review and its flashcard comes back in your next session.</div>';
+  h+='</div></div>';
   el.innerHTML=h;
 },
 
+setClozeLv(lv){
+  st.czLv=['A1','A2','all'].includes(lv)?lv:'A1';save();
+  if(document.getElementById('home').classList.contains('act')){this.renderClozeHome();this.renderToday();}
+},
+
+pickCaseStep(stepId){
+  if(!['loc','acc','ins','gen','dat','cases'].includes(stepId))return;
+  st.czStep=stepId;st.czFocus=stepId;save();
+  this.startClozeSession(6,stepId);
+},
+
 setClozeFocus(k){
-  st.czFocus=['cases','verbs','future'].includes(k)?k:'mixed';save();
+  st.czFocus=['loc','acc','ins','gen','dat','cases','verbs','future','mixed'].includes(k)?k:'loc';
+  if(['loc','acc','ins','gen','dat','cases'].includes(st.czFocus))st.czStep=st.czFocus;
+  save();
   this.renderClozeHome();
 },
 
@@ -6475,15 +6691,45 @@ setClozeMode(m){
   if(document.getElementById('home').classList.contains('act'))this.renderClozeHome();
 },
 
-startClozeSession(n,focus){
-  const items=buildClozeSession(n||10,focus||st.czFocus||'mixed');
+startClozeSession(n,focus,skipGuide){
+  const f=focus||st.czFocus||st.czStep||'loc';
+  if(['loc','acc','ins','gen','dat','cases'].includes(f))st.czStep=f;
+  const items=buildClozeSession(n||6,f);
   if(!items.length)return;
+  st.czCurFocus=f;
   st.czItems=items;st.czIdx=0;st.czCorrect=0;st.czTotal=0;st.czNudged=[];
+  st.czShowGuide=!skipGuide&&['loc','acc','ins','gen','dat'].includes(f);
   this.goScr('cloze-drill');
   this.renderCloze();
 },
 
+beginClozeFromGuide(){
+  st.czShowGuide=false;sCl();haptic('light');
+  this.renderCloze();
+},
+
+showClozeHint(){
+  const it=st.czItems&&st.czItems[st.czIdx];if(!it)return;
+  sCl();haptic('tap');
+  const wrap=document.getElementById('cz-hint-wrap');
+  if(wrap)wrap.innerHTML='<div class="cz-hint-box">💡 '+esc(czHintText(it))+'</div>';
+},
+
 renderCloze(){
+  if(st.czShowGuide){
+    const step=CASE_STEPS.find(x=>x.id===st.czCurFocus)||CASE_STEPS[0];
+    document.getElementById('cz-count').textContent='Quick guide · Step '+step.step+' of 5';
+    let h='<div class="cz-guide">';
+    h+='<div class="cz-guide-pill">Step '+step.step+' of 5 · '+esc(czLvLabel(st.czLv||'A1'))+'</div>';
+    h+='<div class="cz-guide-t">'+esc(step.title)+'</div>';
+    h+='<div class="cz-guide-d">'+esc(step.trigger)+'</div>';
+    h+='<div class="cz-guide-rules">'+step.rules.map(r=>'<div class="cz-guide-rule">'+esc(r)+'</div>').join('')+'</div>';
+    h+='<button class="vd-next" style="margin-top:6px" onclick="S.beginClozeFromGuide()">Got it, start '+st.czItems.length+' sentences →</button>';
+    h+='<div class="cz-guide-foot">You can tap "Need a hint?" on any sentence with zero penalty.</div>';
+    h+='</div>';
+    document.getElementById('cz-body').innerHTML=h;
+    return;
+  }
   if(st.czIdx>=st.czItems.length){this.finishClozeSession();return;}
   const it=st.czItems[st.czIdx];
   document.getElementById('cz-count').textContent=(st.czIdx+1)+' / '+st.czItems.length;
@@ -6502,6 +6748,7 @@ renderCloze(){
   h+='<div class="sent-en">'+esc(it.en)+'</div>';
   h+='<div class="sent-display">'+display+'</div>';
   if(it.tt)h+='<div class="tt-line">'+ttCredit(it.tt)+'</div>';
+  h+='<div id="cz-hint-wrap" style="text-align:center"><button class="cz-hint-btn" onclick="S.showClozeHint()">💡 Need a hint?</button></div>';
   if(mode==='tap'){
     const opts=this.sh([it.answer,...(it.opts||czDistractors(it,czItems()))]);
     h+='<div class="cz-opts">'+opts.map(o=>'<button class="cz-opt" onclick="S.answerCloze(this)">'+esc(o)+'</button>').join('')+'</div>';
@@ -6543,6 +6790,7 @@ answerCloze(btn){
   if(inp){inp.classList.add(ok?'correct':'wrong');inp.value=it.answer;}
   const chk=document.getElementById('cz-check');if(chk)chk.style.display='none';
   const sw=document.querySelector('.cz-switch');if(sw)sw.style.display='none';
+  const hw=document.getElementById('cz-hint-wrap');if(hw&&hw.querySelector('.cz-hint-btn'))hw.style.display='none';
   const fb=document.getElementById('cz-fb');
   if(ok){st.czCorrect++;sCl();haptic('success');fb.innerHTML='<div class="vd-fb ok">✅ Correct!'+why+'</div>';}
   else{
@@ -6567,10 +6815,14 @@ finishClozeSession(){
   const el=document.getElementById('cz-body');
   const pct=st.czTotal>0?Math.round(st.czCorrect/st.czTotal*100):0;
   const streakHit=(st.czTotal>0)?bumpStreak():null;
+  const curFocus=st.czCurFocus||st.czStep||'loc';
+  const curIdx=CASE_STEPS.findIndex(x=>x.id===curFocus);
+  const nextStep=(curIdx>=0&&curIdx<CASE_STEPS.length-1&&pct>=75&&st.czTotal>=4)?CASE_STEPS[curIdx+1]:null;
+  if(nextStep){st.czStep=nextStep.id;st.czFocus=nextStep.id;}
   if(st.czTotal>0){addXp(15);markToday('c');save();}
   const cat=pct===100?'perfect':pct>=70?'good':'rough';
   let h='<div class="done-wrap">';
-  h+=zekaHtml(zekaMsg(cat));
+  h+=zekaHtml(nextStep?'Odlično! You are ready for Step '+nextStep.step+': '+nextStep.short+'.':zekaMsg(cat));
   h+='<div class="done-title">Round Complete!</div>';
   h+='<div class="done-stats">';
   h+='<div class="done-stat"><div class="done-stat-v" style="color:var(--green)">'+st.czItems.length+'</div><div class="done-stat-l">SENTENCES</div></div>';
@@ -6586,8 +6838,16 @@ finishClozeSession(){
   const nudged=(st.czNudged||[]).length;
   if(nudged)h+='<div class="cz-note" style="margin-top:0">'+nudged+' flashcard'+(nudged!==1?'s':'')+' moved back into your next session.</div>';
   h+='<div class="done-btns">';
-  h+='<button class="btn-cta" onclick="S.startClozeSession('+st.czItems.length+')">Another round</button>';
-  h+='<button class="btn-soft" onclick="S.exitCloze()">Done</button>';
+  if(nextStep){
+    h+='<button class="btn-cta" onclick="S.startClozeSession(6,\''+nextStep.id+'\')">Next: '+esc(nextStep.short)+' →</button>';
+    h+='<button class="btn-soft" onclick="S.startClozeSession('+st.czItems.length+',\''+curFocus+'\',true)">Practice this step again</button>';
+  }else{
+    h+='<button class="btn-cta" onclick="S.startClozeSession('+st.czItems.length+',\''+curFocus+'\',true)">Another round</button>';
+    if(curFocus==='cases'&&(st.czLv||'A1')==='A1'&&pct>=80){
+      h+='<button class="btn-soft" onclick="S.setClozeLv(\'A2\');S.startClozeSession(6,\'loc\')">Step up to Everyday (A2) →</button>';
+    }
+  }
+  h+='<button class="btn-soft" onclick="S.exitCloze()">Back to Today</button>';
   h+='</div></div>';
   el.innerHTML=h;
   if(streakHit)setTimeout(()=>showStreakMilestone(streakHit),600);
@@ -6625,13 +6885,13 @@ renderSentHome(){
   // ── LEVEL PICKER ──
   const lvCounts={};
   SENTENCES.forEach(s=>{lvCounts[s.lv]=(lvCounts[s.lv]||0)+1;});
-  const lvs=['all','A1','A2','B1','B2','C1'];
+  const lvs=['A1','A2','B1','B2','C1','all'];
   h+='<div class="sent-lv-row">';
   lvs.forEach(lv=>{
     const count=lv==='all'?SENTENCES.length:(lvCounts[lv]||0);
     if(count===0)return;
-    const active=(st.sentLv||'all')===lv;
-    h+='<button class="sent-lv-chip '+(active?'act':'')+'" onclick="S.setSentLv(\''+lv+'\')">'+esc(lv)+'<span class="sent-lv-n">'+count+'</span></button>';
+    const active=(st.sentLv||'A1')===lv;
+    h+='<button class="sent-lv-chip '+(active?'act':'')+'" onclick="S.setSentLv(\''+lv+'\')">'+(lv==='all'?'All':esc(lv))+'<span class="sent-lv-n">'+count+'</span></button>';
   });
   h+='</div>';
 
@@ -6662,7 +6922,8 @@ markDailySent(id){
 
 startSentSession(count){
   let pool=SENTENCES;
-  if(st.sentLv&&st.sentLv!=='all')pool=SENTENCES.filter(s=>s.lv===st.sentLv);
+  const lv=st.sentLv||'A1';
+  if(lv!=='all')pool=SENTENCES.filter(s=>s.lv===lv);
   if(!pool.length)return;
   st.sentList=this.sh([...pool]).slice(0,Math.min(count,pool.length));
   st.sentIdx=0;st.sentCorrect=0;st.sentTotal=0;
@@ -6696,6 +6957,7 @@ renderSentDrill(){
   h+='<div class="sent-en">'+esc(s.en)+'</div>';
   h+='<div class="sent-display">'+display+'</div>';
   if(s.tt)h+='<div class="tt-line">'+ttCredit(s.tt)+'</div>';
+  h+='<div id="sn-hint-wrap" style="text-align:center"><button class="cz-hint-btn" onclick="S.showSentHint()">💡 Need a hint?</button></div>';
   h+=srKeysHtml();
   h+='<div id="sn-fb"></div>';
   h+='<button class="vd-next" id="sn-check-btn" onclick="S.checkSent()">Check</button>';
@@ -6709,6 +6971,17 @@ renderSentDrill(){
       if(e.key==='Enter'){e.preventDefault();document.getElementById('sn-check-btn').click();}
     });
   });
+},
+
+showSentHint(){
+  const s=st.sentList&&st.sentList[st.sentIdx];if(!s)return;
+  sCl();haptic('tap');
+  const parts=(s.blanks||[]).map(b=>{
+    const keep=b.length<=3?1:2;
+    return '"'+b.slice(0,keep)+'…" ('+b.length+' letters)';
+  });
+  const wrap=document.getElementById('sn-hint-wrap');
+  if(wrap)wrap.innerHTML='<div class="cz-hint-box">💡 Missing word: '+esc(parts.join(' · '))+'</div>';
 },
 
 checkSent(){
@@ -6731,6 +7004,7 @@ checkSent(){
     inp.disabled=true;
   });
   if(allCorrect){sCl();haptic('success');}else{sNo();haptic('error');}
+  const shw=document.getElementById('sn-hint-wrap');if(shw&&shw.querySelector('.cz-hint-btn'))shw.style.display='none';
   const fb=document.getElementById('sn-fb');
   if(fb)fb.innerHTML=allCorrect?'<div class="vd-fb ok">✅ All correct!</div>':'<div class="vd-fb bad">❌ Not quite — the correct forms are filled in above</div>';
   if(fb&&voiceHas(s.sr)){fb.insertAdjacentHTML('beforeend','<div class="hear-row">'+spkPair(s.sr,'spk-sm')+'<span>Hear the whole sentence</span></div>');if(voiceAuto())setTimeout(()=>voicePlay(s.sr),350);}
