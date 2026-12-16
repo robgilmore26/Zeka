@@ -1,4 +1,4 @@
-const CACHE='zeka-v96';
+const CACHE='zeka-v97';
 const ASSETS=[
   'index.html',
   'manifest.json',

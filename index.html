@@ -3648,7 +3648,7 @@ function getStateData(){
     completed:st.completed,ws:st.ws,hearts:st.hearts,fc:st.fc,firsts:st.firsts,uacc:st.uacc,
     fcNewToday:st.fcNewToday,fcReviewedToday:st.fcReviewedToday,fcNewDate:st.fcNewDate,fcNewLimit:st.fcNewLimit,fcSourceMode:st.fcSourceMode,
     sentDoneToday:st.sentDoneToday,sentDoneDate:st.sentDoneDate,
-    vbTense:st.vbTense,clozeMode:st.clozeMode,readDone:st.readDone,rpDone:st.rpDone,streakGraceWeek:st.streakGraceWeek,today:st.today,czFocus:st.czFocus,czLv:st.czLv,czStep:st.czStep,czg:st.czg,qsLv:st.qsLv,spWarm:st.spWarm,voiceAuto:st.voiceAuto,fcAlgo:st.fcAlgo,fcCatchupSkip:st.fcCatchupSkip,savedAt:st.savedAt,gender:st.gender,speak:st.speak};
+    vbTense:st.vbTense,clozeMode:st.clozeMode,readDone:st.readDone,rpDone:st.rpDone,streakGraceWeek:st.streakGraceWeek,today:st.today,czFocus:st.czFocus,czLv:st.czLv,czStep:st.czStep,czg:st.czg,qsLv:st.qsLv,spWarm:st.spWarm,voiceAuto:st.voiceAuto,fcAlgo:st.fcAlgo,fcCatchupSkip:st.fcCatchupSkip,fcBacklogDismissed:st.fcBacklogDismissed,savedAt:st.savedAt,gender:st.gender,speak:st.speak};
 }
 function applyStateData(p){
   st.elo=p.elo||1000;st.xp=p.xp||0;st.streak=p.streak||0;st.lastDate=p.lastDate||null;
@@ -3668,6 +3668,7 @@ function applyStateData(p){
   _fcRev++;
   st.voiceAuto=p.voiceAuto!==false;
   st.fcCatchupSkip=p.fcCatchupSkip||'';
+  st.fcBacklogDismissed=typeof p.fcBacklogDismissed==='number'?p.fcBacklogDismissed:0;
   st.savedAt=p.savedAt||0;
   st.gender=['m','f','b'].includes(p.gender)?p.gender:'';
   {const sp=(p.speak&&typeof p.speak==='object')?p.speak:{};
@@ -3694,14 +3695,14 @@ function applyStateData(p){
   }
 }
 
-// Card-by-card merge of two flashcard maps: the copy rated most recently wins
+// Card-by-card merge of two flashcard maps: the copy rated or rescheduled most recently wins
 // (more views breaks a tie, for cards rated before c.last existed).
 function _fcMerge(a,b){
   const out=Object.assign({},a);
   for(const k in b){
     const x=out[k],y=b[k];
     if(!x){out[k]=y;continue;}
-    const tx=x.last||0,ty=y.last||0;
+    const tx=Math.max(x.last||0,x.resched||0),ty=Math.max(y.last||0,y.resched||0);
     if(ty>tx||(ty===tx&&(y.views||0)>(x.views||0)))out[k]=y;
   }
   return out;
@@ -3735,6 +3736,7 @@ function _mergeState(nw,old){
     d.speak.mistakes.sort((a,b)=>(b.t||0)-(a.t||0));
   }
   if((old.xp||0)>(d.xp||0)){d.xp=old.xp;changed=true;}
+  if((old.fcBacklogDismissed||0)>(d.fcBacklogDismissed||0)){d.fcBacklogDismissed=old.fcBacklogDismissed;changed=true;}
   if(old.firsts){d.firsts=d.firsts||{};for(const k in old.firsts)if(old.firsts[k]&&!d.firsts[k]){d.firsts[k]=true;changed=true;}}
   if(old.lastDate&&(!d.lastDate||new Date(old.lastDate)>new Date(d.lastDate)||(old.lastDate===d.lastDate&&(old.streak||0)>(d.streak||0)))){d.lastDate=old.lastDate;d.streak=old.streak;changed=true;}
   if(old.today&&d.today&&old.today.d&&old.today.d===d.today.d){
@@ -4084,7 +4086,7 @@ async function fbGetPendingRequests(){
 // ═══════════════ STATE ═══════════════
 let st={elo:1000,xp:0,streak:0,lastDate:null,hearts:5,completed:[],ws:{},fc:{},uacc:{},
   fcNewToday:0,fcReviewedToday:0,fcNewDate:'',fcNewLimit:10,fcSourceMode:'all',
-  vbTense:'present',clozeMode:'tap',readDone:[],rpDone:[],streakGraceWeek:'',today:{d:'',m:0,c:0,r:0,s:0,v:0,xp:0},czFocus:'loc',czLv:'A1',czStep:'loc',czg:{},qsLv:'starter',spWarm:{},voiceAuto:true,fcAlgo:2,fcCatchupSkip:'',savedAt:0,gender:'',speak:{rate:0.85,eng:true,sessions:[],mistakes:[]},
+  vbTense:'present',clozeMode:'tap',readDone:[],rpDone:[],streakGraceWeek:'',today:{d:'',m:0,c:0,r:0,s:0,v:0,xp:0},czFocus:'loc',czLv:'A1',czStep:'loc',czg:{},qsLv:'starter',spWarm:{},voiceAuto:true,fcAlgo:2,fcCatchupSkip:'',fcBacklogDismissed:0,savedAt:0,gender:'',speak:{rate:0.85,eng:true,sessions:[],mistakes:[]},
   firsts:{lesson:false,flashcard:false,verb:false,caseDrill:false,keepGoing:false},
   unit:null,ei:0,exs:[],lxp:0,lcor:0,ltot:0,lelo:0,selIdx:-1,answered:false,matchSt:null,wbAns:[],wbUsed:null,
   fcCards:[],fcIdx:0,fcFlipped:false,fcReviewed:0,fcAgainCount:0,fcCorrectCount:0,
@@ -4214,8 +4216,8 @@ function fcSmoothBacklog(){
   const collect=(wid)=>{
     const kse=fcKey(wid,'se'),kes=fcKey(wid,'es');
     const cse=st.fc[kse],ces=st.fc[kes];
-    const dse=cse&&(cse.due>0||cse.reps>0)&&cse.due<=now;
-    const des=ces&&(ces.due>0||ces.reps>0)&&ces.due<=now;
+    const dse=cse&&!(cse.due===0&&cse.reps===0)&&cse.due<=now;
+    const des=ces&&!(ces.due===0&&ces.reps===0)&&ces.due<=now;
     if(!dse&&!des)return;
     const dueCards=[];
     if(dse&&!seenKeys.has(kse)){seenKeys.add(kse);dueCards.push({key:kse,c:cse,r:_fcOverdueRatio(cse,now)});}
@@ -4227,19 +4229,24 @@ function fcSmoothBacklog(){
   _fcSourceWords().forEach(w=>{if(!hide.has(w.id))collect(w.id);});
   VERBS.forEach(v=>collect('v_'+v.inf));
   byWord.sort((a,b)=>b.r-a.r);
+  const totalDays=Math.max(1,Math.ceil(byWord.length/FC_SMOOTH_PER_DAY));
   byWord.forEach((item,i)=>{
     const dayOffset=Math.floor(i/FC_SMOOTH_PER_DAY);
     if(dayOffset>0){
       item.primary.c.due=now+dayOffset*86400000+Math.floor(Math.random()*3600000);
+      item.primary.c.resched=now;
     }
     if(item.sibling){
-      // Always place an overdue sibling at least 1 day after the primary card
-      item.sibling.c.due=now+(dayOffset+1)*86400000+Math.floor(Math.random()*3600000);
+      // Place overdue siblings cleanly after the primary spread so day 2 doesn't double up
+      item.sibling.c.due=now+(dayOffset+totalDays)*86400000+Math.floor(Math.random()*3600000);
+      item.sibling.c.resched=now;
     }
   });
+  st.fcBacklogDismissed=now;
   _fcRev++;
   save();
-  return Math.max(1,Math.ceil(byWord.length/FC_SMOOTH_PER_DAY));
+  if(typeof _flushPendingSaves==='function')_flushPendingSaves();
+  return totalDays;
 }
 // Overlays (sheets, modals) mount inside #scr, not <body>: on the desktop shell
 // #scr is transform-scaled, which makes position:fixed descendants size to the
@@ -5312,7 +5319,7 @@ renderToday(){
     h+='<div class="fc-repair">🔧 Scheduling update: '+st._fcRepaired+' cards the old rules had slowed down will now space out normally again. Nothing was lost.</div>';
     st._fcRepaired=0;
   }
-  if(bd.reviews.length>FC_BACKLOG_THRESHOLD&&!this._backlogHidden){
+  if(this._backlogBannerVisible(bd)){
     const away=st.lastDate?Math.floor((new Date(new Date().toDateString())-new Date(st.lastDate))/864e5):0;
     const days=Math.ceil(bd.reviews.length/FC_SMOOTH_PER_DAY);
     h+='<div class="fc-backlog">';
@@ -5863,7 +5870,7 @@ renderFcHome(){
     st._fcRepaired=0;
   }
   // Welcome back: a big review backlog gets an offer to spread it out
-  if(bd.reviews.length>FC_BACKLOG_THRESHOLD&&!this._backlogHidden){
+  if(this._backlogBannerVisible(bd)){
     const away=st.lastDate?Math.floor((new Date(new Date().toDateString())-new Date(st.lastDate))/864e5):0;
     const days=Math.ceil(bd.reviews.length/FC_SMOOTH_PER_DAY);
     h+='<div class="fc-backlog">';
@@ -6011,6 +6018,12 @@ renderMatchHome(){
   el.innerHTML=h;
 },
 
+_backlogBannerVisible(bd){
+  if(this._backlogHidden||!bd||bd.reviews.length<=FC_BACKLOG_THRESHOLD)return false;
+  if(st.fcBacklogDismissed&&Date.now()-st.fcBacklogDismissed<14*86400000)return false;
+  return true;
+},
+
 smoothBacklog(){
   const days=fcSmoothBacklog();
   this._backlogHidden=true;
@@ -6020,7 +6033,14 @@ smoothBacklog(){
   if(st._learnMode==='flashcards')this.renderFcHome();
 },
 
-hideBacklog(){this._backlogHidden=true;this.renderToday();if(st._learnMode==='flashcards')this.renderFcHome();},
+hideBacklog(){
+  this._backlogHidden=true;
+  st.fcBacklogDismissed=Date.now();
+  save();
+  _flushPendingSaves();
+  this.renderToday();
+  if(st._learnMode==='flashcards')this.renderFcHome();
+},
 
 toggleFcHelp(){const e=document.getElementById('fc-help');if(e)e.style.display=e.style.display==='none'?'':'none';},
 
@@ -9313,7 +9333,7 @@ function showUpdatePill(){
   if(document.getElementById('upd-pill'))return;
   const p=document.createElement('div');p.id='upd-pill';p.className='upd-pill';p.setAttribute('role','button');
   p.innerHTML='<span>Zeka updated · <b>Tap to reload</b></span><button type="button" class="upd-pill-x" aria-label="Dismiss">×</button>';
-  p.onclick=e=>{if(e.target.closest('.upd-pill-x')){p.remove();return;}location.reload();};
+  p.onclick=e=>{if(e.target.closest('.upd-pill-x')){p.remove();return;}_flushPendingSaves();location.reload();};
   _overlayHost().appendChild(p);
 }
 // SERVICE WORKER (skipped inside native Capacitor — the app IS the bundle)
