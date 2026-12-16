@@ -58,12 +58,8 @@
   --t-meta:12px;
   --t-micro:10px;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-/* View Transitions API — smooth fade/zoom between screens (Chrome + Safari support) */
-::view-transition-old(root){animation:vtOut .22s cubic-bezier(.4,0,.2,1) both}
-::view-transition-new(root){animation:vtIn .26s cubic-bezier(.22,.61,.36,1) both}
-@keyframes vtOut{to{opacity:0;transform:scale(.98)}}
-@keyframes vtIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,button,a,[onclick]{touch-action:manipulation}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
@@ -72,9 +68,7 @@
 .t-hero{font-size:var(--t-hero);font-weight:900;line-height:1.05}
 .t-display{font-size:var(--t-display);font-weight:700;line-height:1.15}
 .t-num{font-family:var(--font-display);font-feature-settings:'tnum' on,'lnum' on}
-/* Grain texture overlay — applied to surfaces with .grain class */
 .grain{position:relative}
-.grain::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;border-radius:inherit}
 /* Foil gradient for perfect score / milestones */
 .foil-bg{background:linear-gradient(135deg,#FFD43B 0%,#FFE680 25%,#FFB800 50%,#FFE680 75%,#FFD43B 100%);background-size:200% 200%;animation:foilShift 6s ease infinite}
 @keyframes foilShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
@@ -84,7 +78,7 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 #scr{width:100%;height:100%;background:radial-gradient(ellipse at 80% -10%,rgba(232,101,74,.16),transparent 55%),radial-gradient(ellipse at 10% 30%,rgba(244,184,96,.07),transparent 50%),var(--bg);overflow:hidden;position:relative}
 .notch,.sbar,.hind{display:none!important}
 .sc{position:absolute;top:0;left:0;right:0;bottom:0;display:none;flex-direction:column;overflow:hidden}
-.sc.act{display:flex;animation:fadeIn .3s ease}
+.sc.act{display:flex;animation:fadeIn .12s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes popIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
@@ -303,8 +297,8 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 .node.cur .node-lbl{color:rgba(88,204,2,.8)}
 
 /* NAV */
-.bnav{position:absolute;bottom:0;left:0;right:0;height:auto;background:rgba(22,19,28,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--divider);display:flex;align-items:center;justify-content:space-around;padding:8px 6px 10px;padding-bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));z-index:100}
-.bnav-lt{background:rgba(22,19,28,.96);border-top:1px solid var(--divider)}
+.bnav{position:absolute;bottom:0;left:0;right:0;height:auto;background:rgba(22,19,28,.98);border-top:1px solid var(--divider);display:flex;align-items:center;justify-content:space-around;padding:8px 6px 10px;padding-bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));z-index:100}
+.bnav-lt{background:rgba(22,19,28,.98);border-top:1px solid var(--divider)}
 .ni{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border:none;background:none;padding:3px 14px;color:var(--text-3);transition:color .2s,transform .15s;border-radius:12px;position:relative}
 .ni:active{transform:scale(.92)}
 .ni.act{color:var(--accent)}
@@ -316,7 +310,7 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 .ni-l{font-size:10px;font-weight:700;letter-spacing:.3px}
 
 /* LESSON */
-#lesson{background:var(--bg);animation:slideUp .3s ease;color:var(--text-1)}
+#lesson{background:var(--bg);animation:fadeIn .14s ease;color:var(--text-1)}
 #lbody{flex:1;display:flex;flex-direction:column;overflow:hidden}
 .ltop{padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 12px;display:flex;align-items:center;gap:12px;background:var(--bg);border-bottom:1px solid var(--divider)}
 .xbtn{color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;padding:6px;line-height:1;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:.15s}
@@ -335,7 +329,6 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 .spk-btn:active{transform:scale(.95)}
 .spk-sm{font-size:18px}
 .wordbox{display:flex;align-items:center;gap:14px;padding:24px 22px;background:linear-gradient(135deg,var(--surface),var(--surface-raised));border:1px solid var(--divider);border-radius:20px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.wordbox::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .wb-em{font-size:44px;flex-shrink:0;line-height:1}
 .wb-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .wb-word{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--text-1);letter-spacing:-.01em;line-height:1.15}
@@ -396,7 +389,7 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 .eopt.inc{border-color:var(--red);background:rgba(255,107,107,.1);animation:shake .4s}
 
 /* FEEDBACK */
-.fbar{padding:18px 22px 40px;background:var(--surface);border-top:1px solid var(--divider);backdrop-filter:blur(16px)}
+.fbar{padding:18px 22px 40px;background:var(--surface);border-top:1px solid var(--divider)}
 .fbar.fc{background:rgba(88,204,2,.12);border-top-color:rgba(88,204,2,.4)}
 .fbar.fi{background:rgba(255,107,107,.1);border-top-color:rgba(255,107,107,.4)}
 .fmsg{display:flex;align-items:center;gap:10px;margin-bottom:6px}
@@ -418,7 +411,6 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 .ibox::-webkit-scrollbar{display:none}
 .ihero{position:relative;border-radius:24px;padding:32px 26px 28px;margin-bottom:22px;overflow:hidden;text-align:center;background:linear-gradient(160deg,var(--theme,#1A5FD1),color-mix(in srgb,var(--theme,#1A5FD1) 30%,#0A0E13));box-shadow:0 16px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);animation:heroEnter .7s cubic-bezier(.22,.61,.36,1) both}
 .ihero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.18),transparent 55%),radial-gradient(circle at 10% 90%,rgba(0,0,0,.25),transparent 55%)}
-.ihero::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");mix-blend-mode:overlay}
 .ihero > *{position:relative;z-index:1}
 .ihero-lbl{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:14px;animation:fadeUp .6s .2s both}
 .ihero-em{font-size:84px;line-height:1;margin-bottom:6px;animation:zekaHop .8s cubic-bezier(.34,1.56,.64,1) .1s both;display:inline-block}
@@ -610,7 +602,7 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 .fc-session-note b{color:#fff}
 .fc-source-toggle button.act{background:var(--sr-blue);color:#fff}
 /* INTRODUCTION view — shown first encounter, before any test */
-.fc-intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;width:100%;max-width:360px;padding:12px 4px;animation:fadeInUp .35s ease}
+.fc-intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;width:100%;max-width:360px;padding:12px 4px;animation:fadeIn .14s ease}
 .fc-intro-badge{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--green);background:rgba(88,204,2,.12);padding:5px 12px;border-radius:999px;border:1px solid rgba(88,204,2,.3)}
 .fc-intro-em{font-size:88px;line-height:1;margin-top:6px}
 .fc-intro-word{font-family:var(--font-display);font-size:44px;font-weight:900;letter-spacing:-.02em;color:#fff;line-height:1.1}
@@ -621,9 +613,9 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 .fc-intro-cta:active{transform:translateY(2px);box-shadow:0 2px 0 var(--green-d)}
 .fc-intro-hint{font-size:12px;color:var(--text-3);max-width:280px}
 .fc-card-wrap{width:100%;max-width:340px;perspective:1000px;cursor:pointer}
-.fc-card{position:relative;width:100%;min-height:290px;transition:transform .45s;transform-style:preserve-3d}
+.fc-card{position:relative;width:100%;min-height:290px;transition:transform .22s cubic-bezier(.22,.61,.36,1);transform-style:preserve-3d}
 .fc-card.flipped{transform:rotateY(180deg)}
-.fc-face{position:absolute;top:0;left:0;width:100%;min-height:290px;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center}
+.fc-face{position:absolute;top:0;left:0;width:100%;min-height:290px;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center}
 .fc-front{background:linear-gradient(155deg,#282132 0%,#1D1A23 100%);border:1px solid rgba(255,240,225,.12);color:var(--text-1);box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .fc-back{background:var(--surface);border:1.5px solid rgba(232,101,74,.32);color:var(--text-1);transform:rotateY(180deg);box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .fc-dir{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent-ink);margin-bottom:12px}
@@ -3168,14 +3160,23 @@ function buildUnits(raw){
   });
   return units;
 }
+let _WORD_UNIT=new Map(),_FC_CTX_CACHE=new Map(),_fcRev=0,_TWIN_CACHE=null,_TWIN_REV=-1;
+function _rebuildUnitCaches(){
+  _WORD_UNIT=new Map();
+  UNITS.forEach(u=>u.words.forEach(w=>{if(!_WORD_UNIT.has(w.id))_WORD_UNIT.set(w.id,u);}));
+  _FC_CTX_CACHE.clear();
+  _TWIN_CACHE=null;_TWIN_REV=-1;
+}
 function rebuildUnits(){
   UNITS=buildUnits(LANG_DATA[curLang].units);ALL_PH=UNITS.flatMap(u=>u.phrases);ALL_W=UNITS.flatMap(u=>u.words);
+  _rebuildUnitCaches();
   _SX_CACHE=null;
 }
 function setLang(code){
   curLang=code;localStorage.setItem('zeka_lang',code);
   const ld=LANG_DATA[code];
   UNITS=buildUnits(ld.units);ALL_PH=UNITS.flatMap(u=>u.phrases);ALL_W=UNITS.flatMap(u=>u.words);
+  _rebuildUnitCaches();
   VERBS=curLang==='sr'?V_SR:[];
   NOUNS=curLang==='sr'?N_SR:[];
   SENTENCES=curLang==='sr'?SENT_SR:[];
@@ -3301,17 +3302,25 @@ function ttCredit(tt){
 }
 function fcContextFor(word){
   if(!word||!word.l)return null;
-  const m=_fcBuildMatcher(word.l);if(!m)return null;
-  const unit=UNITS.find(u=>u.words.some(x=>x.id===word.id));
-  if(unit&&unit.phrases){const p=unit.phrases.find(p=>m.matchText(p.tl));if(p)return{tl:p.tl,en:p.en};}
-  if(unit&&unit.dlg){const d=unit.dlg.find(x=>m.matchText(x[1]));if(d)return{tl:d[1],en:d[2]};}
-  for(const u of UNITS){
-    if(u.path&&u.phrases){const p=u.phrases.find(p=>m.matchText(p.tl));if(p)return{tl:p.tl,en:p.en};}
-    if(u.path&&u.dlg){const d=u.dlg.find(x=>m.matchText(x[1]));if(d)return{tl:d[1],en:d[2]};}
+  const ck=word.id!=null?String(word.id):word.l;
+  if(_FC_CTX_CACHE.has(ck))return _FC_CTX_CACHE.get(ck);
+  let res=null;
+  const m=_fcBuildMatcher(word.l);
+  if(m){
+    const unit=_WORD_UNIT.get(word.id)||UNITS.find(u=>u.words.some(x=>x.id===word.id));
+    if(unit&&unit.phrases){const p=unit.phrases.find(p=>m.matchText(p.tl));if(p)res={tl:p.tl,en:p.en};}
+    if(!res&&unit&&unit.dlg){const d=unit.dlg.find(x=>m.matchText(x[1]));if(d)res={tl:d[1],en:d[2]};}
+    if(!res){
+      for(const u of UNITS){
+        if(u.path&&u.phrases){const p=u.phrases.find(p=>m.matchText(p.tl));if(p){res={tl:p.tl,en:p.en};break;}}
+        if(u.path&&u.dlg){const d=u.dlg.find(x=>m.matchText(x[1]));if(d){res={tl:d[1],en:d[2]};break;}}
+      }
+    }
+    if(!res&&typeof CLOZE_SR!=='undefined'){const c=CLOZE_SR.find(x=>m.matchText(x.sr));if(c)res={tl:c.sr,en:c.en};}
+    if(!res&&typeof SENTENCES!=='undefined'&&SENTENCES.length){const s=SENTENCES.find(s=>m.matchText(s.sr));if(s)res={tl:s.sr,en:s.en,tt:s.tt||null};}
   }
-  if(typeof CLOZE_SR!=='undefined'){const c=CLOZE_SR.find(x=>m.matchText(x.sr));if(c)return{tl:c.sr,en:c.en};}
-  if(typeof SENTENCES!=='undefined'&&SENTENCES.length){const s=SENTENCES.find(s=>m.matchText(s.sr));if(s)return{tl:s.sr,en:s.en,tt:s.tt||null};}
-  return null;
+  _FC_CTX_CACHE.set(ck,res);
+  return res;
 }
 
 // Bold the token(s) in a sentence that belong to the headword.
@@ -3579,6 +3588,7 @@ function applyStateData(p){
   st.qsLv=['starter','everyday','stretch'].includes(p.qsLv)?p.qsLv:'starter';
   st.czg=(p.czg&&typeof p.czg==='object')?p.czg:{};
   st.spWarm=(p.spWarm&&typeof p.spWarm==='object')?p.spWarm:{};
+  _fcRev++;
   st.voiceAuto=p.voiceAuto!==false;
   st.fcCatchupSkip=p.fcCatchupSkip||'';
   st.savedAt=p.savedAt||0;
@@ -3693,10 +3703,14 @@ async function fbLoad(){
 // the cloud copy first, so its older picture of your progress is brought up to
 // date before you do anything in it (only on screens with nothing in progress).
 let _hiddenAt=0;
+function _flushPendingSaves(){
+  if(_localSaveTimer){clearTimeout(_localSaveTimer);_localSaveTimer=null;saveLocal();}
+  if(_fbSaveTimer){clearTimeout(_fbSaveTimer);_fbSaveTimer=null;_fbWrite();}
+}
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden'){
     _hiddenAt=Date.now();
-    if(_fbSaveTimer){clearTimeout(_fbSaveTimer);_fbSaveTimer=null;_fbWrite();}
+    _flushPendingSaves();
   }else if(fbUser&&_hiddenAt&&Date.now()-_hiddenAt>60000){
     const act=document.querySelector('.sc.act');
     if(act&&['home','prof','progress','search'].includes(act.id)){
@@ -3704,10 +3718,11 @@ document.addEventListener('visibilitychange',()=>{
     }
   }
 });
+window.addEventListener('pagehide',_flushPendingSaves);
 function fbSaveCloud(){
   if(!fbUser)return;
   clearTimeout(_fbSaveTimer);
-  _fbSaveTimer=setTimeout(()=>{_fbSaveTimer=null;_fbWrite();},500);
+  _fbSaveTimer=setTimeout(()=>{_fbSaveTimer=null;_fbWrite();},2000);
 }
 function _fbWrite(){
   if(!fbUser)return;
@@ -4000,14 +4015,16 @@ function load(){try{
   applyStateData(JSON.parse(s));
 }}catch(e){}}
 
+let _localSaveTimer=null,_saveIndTimer=null;
 function saveLocal(){try{localStorage.setItem(_lsKey(),JSON.stringify(getStateData()));
 }catch(e){}}
 
 function save(){
   st.savedAt=Date.now();
-  saveLocal();
+  clearTimeout(_localSaveTimer);
+  _localSaveTimer=setTimeout(()=>{_localSaveTimer=null;saveLocal();},150);
   if(!GUEST)fbSaveCloud();// guest profiles never write to Firestore
-  try{const i=document.getElementById('save-ind');if(i){i.classList.add('show');setTimeout(()=>i.classList.remove('show'),1200);}
+  try{const i=document.getElementById('save-ind');if(i){i.classList.add('show');clearTimeout(_saveIndTimer);_saveIndTimer=setTimeout(()=>i.classList.remove('show'),1100);}
   }catch(e){}
 }
 
@@ -4055,19 +4072,24 @@ const FC_BACKLOG_THRESHOLD=60;// reviews due before the welcome-back offer appea
 const FC_SMOOTH_PER_DAY=40;   // reviews left due per day when spreading a backlog
 const FC_CATCHUP_AT=60;       // more reviews due than this → new words pause (catch-up mode)
 
-// How overdue a review is relative to its own interval — cards with short
-// intervals that are long past due are the most likely to have been forgotten.
-function _fcOverdueRatio(c,now){const ivlMs=Math.max(c.ivl||0,1/24)*86400000;return (now-(c.due||now))/ivlMs;}
+// How overdue a review is relative to its own interval (1-day floor prevents
+// short-interval / new cards from dominating the queue by 24x over older reviews).
+function _fcOverdueRatio(c,now){const ivlMs=Math.max(c.ivl||1,1)*86400000;return (now-(c.due||now))/ivlMs;}
 
-// Compose one session from the due breakdown: up to FC_SESSION_CAP reviews,
-// most overdue first, plus today's new words on top (up to FC_SESSION_NEW_SLICE),
-// so a full review load never squeezes out new words and the pool keeps growing.
-// Returns {cards, reviews, news, capped, remaining}
+// Compose one session from the due breakdown: up to FC_SESSION_CAP reviews
+// (when a large pile is due, mix top overdue + fresh rotation from the rest of
+// the pile so you don't see the exact same 30 cards every time), plus today's
+// new words on top (up to FC_SESSION_NEW_SLICE).
 function fcBuildSession(bd){
   bd=bd||fcDueBreakdown();
   const now=Date.now();
+  const recentCutoff=now-4*3600000;
   const reviews=[...bd.reviews].sort((a,b)=>{
     const ca=st.fc[a.key]||{},cb=st.fc[b.key]||{};
+    // Cards rated in the last 4h (unless relearn Again) sit after untouched due cards
+    const ra=(!ca.relearn&&(ca.last||0)>recentCutoff)?1:0;
+    const rb=(!cb.relearn&&(cb.last||0)>recentCutoff)?1:0;
+    if(ra!==rb)return ra-rb;
     return _fcOverdueRatio(cb,now)-_fcOverdueRatio(ca,now)||(cb.lapses||0)-(ca.lapses||0)||(ca.due||0)-(cb.due||0);
   });
   const news=bd.all.filter(c=>c.isNew);
@@ -4077,22 +4099,62 @@ function fcBuildSession(bd){
     takeRev=Math.min(reviews.length,FC_SESSION_CAP);
     takeNew=Math.min(news.length,Math.max(FC_SESSION_NEW_SLICE,FC_SESSION_CAP-takeRev));
   }
-  const cards=[...reviews.slice(0,takeRev),...news.slice(0,takeNew)];
-  return{cards,reviews:takeRev,news:takeNew,capped,remaining:reviews.length-takeRev+(news.length-takeNew)};
+  let revSlice;
+  if(reviews.length>takeRev&&takeRev>=10){
+    // Top half most urgent + bottom half sampled across the remaining backlog
+    const topN=Math.ceil(takeRev/2);
+    const restPool=reviews.slice(topN);
+    const rotN=takeRev-topN;
+    const pickedRest=[];
+    for(let i=0;i<rotN&&restPool.length;i++){
+      const j=Math.floor(Math.random()*restPool.length);
+      pickedRest.push(restPool.splice(j,1)[0]);
+    }
+    revSlice=[...reviews.slice(0,topN),...pickedRest];
+  }else{
+    revSlice=reviews.slice(0,takeRev);
+  }
+  const cards=[...revSlice,...news.slice(0,takeNew)];
+  return{cards,reviews:revSlice.length,news:takeNew,capped,remaining:reviews.length-revSlice.length+(news.length-takeNew)};
 }
 
-// Spread today's review backlog: the most at-risk FC_SMOOTH_PER_DAY stay due
-// now; each following chunk of the same size is pushed one more day out.
-// Intervals, ease and lapses are untouched — only the due dates move.
+// Spread today's review backlog across BOTH directions (se & es) so hidden
+// sibling cards don't immediately pop back up as due today.
+// Intervals, ease and lapses are untouched — only due dates move.
 function fcSmoothBacklog(){
   const now=Date.now();
-  const due=fcDueBreakdown().reviews.sort((a,b)=>_fcOverdueRatio(st.fc[b.key]||{},now)-_fcOverdueRatio(st.fc[a.key]||{},now));
-  due.forEach((card,i)=>{
+  const hide=_fcTwinHidden();
+  const byWord=[];
+  const seenKeys=new Set();
+  const collect=(wid)=>{
+    const kse=fcKey(wid,'se'),kes=fcKey(wid,'es');
+    const cse=st.fc[kse],ces=st.fc[kes];
+    const dse=cse&&(cse.due>0||cse.reps>0)&&cse.due<=now;
+    const des=ces&&(ces.due>0||ces.reps>0)&&ces.due<=now;
+    if(!dse&&!des)return;
+    const dueCards=[];
+    if(dse&&!seenKeys.has(kse)){seenKeys.add(kse);dueCards.push({key:kse,c:cse,r:_fcOverdueRatio(cse,now)});}
+    if(des&&!seenKeys.has(kes)){seenKeys.add(kes);dueCards.push({key:kes,c:ces,r:_fcOverdueRatio(ces,now)});}
+    if(!dueCards.length)return;
+    dueCards.sort((a,b)=>b.r-a.r);
+    byWord.push({primary:dueCards[0],sibling:dueCards[1]||null,r:dueCards[0].r});
+  };
+  _fcSourceWords().forEach(w=>{if(!hide.has(w.id))collect(w.id);});
+  VERBS.forEach(v=>collect('v_'+v.inf));
+  byWord.sort((a,b)=>b.r-a.r);
+  byWord.forEach((item,i)=>{
     const dayOffset=Math.floor(i/FC_SMOOTH_PER_DAY);
-    if(dayOffset>0){const c=st.fc[card.key];if(c)c.due=now+dayOffset*86400000+Math.floor(Math.random()*3600000);}
+    if(dayOffset>0){
+      item.primary.c.due=now+dayOffset*86400000+Math.floor(Math.random()*3600000);
+    }
+    if(item.sibling){
+      // Always place an overdue sibling at least 1 day after the primary card
+      item.sibling.c.due=now+(dayOffset+1)*86400000+Math.floor(Math.random()*3600000);
+    }
   });
+  _fcRev++;
   save();
-  return Math.ceil(due.length/FC_SMOOTH_PER_DAY);
+  return Math.max(1,Math.ceil(byWord.length/FC_SMOOTH_PER_DAY));
 }
 // Overlays (sheets, modals) mount inside #scr, not <body>: on the desktop shell
 // #scr is transform-scaled, which makes position:fixed descendants size to the
@@ -4129,8 +4191,9 @@ const FC_EASY_GRAD=4,FC_LAPSE_KEEP=0.5,FC_EASE_MIN=1.3,FC_EASE_MAX=3,FC_EASE_HOM
 // When was this card last rated? c.last from v2 on; older cards: due − interval.
 function _fcLast(c){if(c.last)return c.last;if(c.due&&c.ivl)return c.due-c.ivl*864e5;return 0;}
 // Pure: the card's next {ease, ivl, reps, relearn, prevIvl} for a rating.
-// Shared by fcRate and the interval shown on each rating button.
-function fcNext(c,rating,now){
+// testedNew=true when the learner already recalled a reps===0 card on a test
+// ("First time this way" / "You've met this word") instead of a brand-new intro.
+function fcNext(c,rating,now,testedNew){
   const n={ease:c.ease||FC_EASE_HOME,ivl:c.ivl||0,reps:c.reps||0,relearn:!!c.relearn,prevIvl:c.prevIvl||0};
   const clampE=e=>Math.min(FC_EASE_MAX,Math.max(FC_EASE_MIN,e));
   if(n.relearn){// relearning a forgotten review card
@@ -4151,13 +4214,23 @@ function fcNext(c,rating,now){
     n.ivl=Math.min(FC_MAX_IVL,Math.max(1,n.ivl));n.reps++;
     return n;
   }
-  // brand-new word, learning steps: 10 minutes, then a day. Easy skips the steps
-  // and comes back in FC_EASY_GRAD days (it used to act like Good here, so words
-  // you already knew kept returning after 10 minutes and the next day).
+  // New / learning word: no 10-minute boomerang ambush.
+  //  - Brand-new intro ("Learn this word"): 1 day (or Easy -> 4 days)
+  //  - Tested met-before card (reps===0 recall): Hard 1d, Good 2d, Easy 5d
+  //  - Second recall (reps===1): Hard 1d, Good 3d, Easy 7d
   if(rating===0){n.reps=0;n.ivl=FC_MINUTE;return n;}
-  if(rating===3){n.reps=2;n.ivl=FC_EASY_GRAD;return n;}
-  if(n.reps===0){n.reps=1;n.ivl=10/(24*60);return n;}
-  n.reps=2;n.ivl=1;return n;
+  if(n.reps===0){
+    if(testedNew){
+      if(rating===1){n.reps=1;n.ivl=1;return n;}
+      if(rating===3){n.reps=2;n.ivl=5;return n;}
+      n.reps=2;n.ivl=2;return n;
+    }
+    if(rating===3){n.reps=2;n.ivl=FC_EASY_GRAD;return n;}
+    n.reps=1;n.ivl=1;return n;
+  }
+  if(rating===1){n.reps=1;n.ivl=1;return n;}
+  if(rating===3){n.reps=2;n.ivl=7;return n;}
+  n.reps=2;n.ivl=3;return n;
 }
 // One-time repair for cards the old rules slowed down: ease is raised to what
 // the new rules would allow for that many lapses. Idempotent (only ever raises).
@@ -4170,7 +4243,7 @@ function fcRepairEase(){
   });
   return n;
 }
-function fcRate(wordId,dir,rating){
+function fcRate(wordId,dir,rating,testedNew){
   const c=fcGet(wordId,dir);
   const now=Date.now();
   const wasBrandNew=(c.due===0&&c.reps===0);
@@ -4179,20 +4252,21 @@ function fcRate(wordId,dir,rating){
   else{c.streak=(c.streak||0)+1;}
   _fcResetDayIfNeeded();
   st.fcReviewedToday=(st.fcReviewedToday||0)+1;
-  const nx=fcNext(c,rating,now);
+  const nx=fcNext(c,rating,now,testedNew);
   c.ease=Math.round(nx.ease*100)/100;c.ivl=nx.ivl;c.reps=nx.reps;
   if(nx.relearn){c.relearn=true;c.prevIvl=nx.prevIvl;}else{delete c.relearn;delete c.prevIvl;}
   c.last=now;
   c.due=now+c.ivl*86400000;
   // Count this introduction toward today's new-card budget
   if(wasBrandNew){_fcResetDayIfNeeded();st.fcNewToday++;}
+  _fcRev++;
   save();
 }
 
-function fcIvlLabel(wordId,dir,rating){
+function fcIvlLabel(wordId,dir,rating,testedNew){
   const k=fcKey(wordId,dir);
   const c=st.fc[k]||{ease:2.5,ivl:0,due:0,reps:0};
-  const ivl=fcNext(c,rating,Date.now()).ivl;
+  const ivl=fcNext(c,rating,Date.now(),testedNew).ivl;
   if(ivl<1/24)return Math.round(ivl*24*60)+'m';
   if(ivl<1)return Math.round(ivl*24)+'h';
   if(ivl<30)return Math.round(ivl)+'d';
@@ -4210,15 +4284,19 @@ function _fcSourceWords(){
   }
   return UNITS.flatMap(u=>u.words).filter(w=>!hide.has(w.id));
 }
-// About 40 words appear in two units with the same meaning (glava, ruka, stan…),
-// which made two separate cards for one word: learning one left the other "new".
-// Only one copy of each is used for flashcards: the one with more practice
-// (reviews, then most recent rating), else the first in the course. The hidden
-// copy's card data is kept, so nothing is lost if this ever changes.
+// Deduplicate words that appear in two units with the same meaning (including
+// "(imperf)" / "(for pleasure)" qualifiers), keeping the copy with more practice.
+// True homonyms (sat=Clock/Hour, sto=Table/100, oko=Eye/Around, pravo, recept,
+// promena) keep distinct English keys and stay separate. Cached by _fcRev.
+const _FC_NEAR_TWIN={'pijaca|farmer\'s market':'pijaca|market','učiti|to learn':'učiti|to study','vežbati|to practice':'vežbati|to exercise'};
 function _fcTwinHidden(){
+  if(_TWIN_CACHE&&_TWIN_REV===_fcRev)return _TWIN_CACHE;
   const groups=new Map();
   UNITS.forEach(u=>u.words.forEach(w=>{
-    const k=(w.l||'').toLowerCase().trim()+'|'+(w.e||'').toLowerCase().trim();
+    const sr=(w.l||'').toLowerCase().trim();
+    const en=(w.e||'').toLowerCase().replace(/\s*\((?:imperf|perf|for pleasure|formal|informal)[^)]*\)/g,'').trim();
+    let k=sr+'|'+en;
+    if(_FC_NEAR_TWIN[k])k=_FC_NEAR_TWIN[k];
     if(!groups.has(k))groups.set(k,[]);groups.get(k).push(w);
   }));
   const score=w=>{let r=0,l=0;['se','es'].forEach(d=>{const c=st.fc[fcKey(w.id,d)];if(c){r+=c.reps||0;l=Math.max(l,c.last||0);}});return [r,l];};
@@ -4229,6 +4307,7 @@ function _fcTwinHidden(){
     ws.slice(1).forEach(w=>{const sc=score(w);if(sc[0]>bs[0]||(sc[0]===bs[0]&&sc[1]>bs[1])){best=w;bs=sc;}});
     ws.forEach(w=>{if(w!==best)hide.add(w.id);});
   });
+  _TWIN_CACHE=hide;_TWIN_REV=_fcRev;
   return hide;
 }
 // Has the learner met this word already: practised it in a lesson, finished a
@@ -4279,9 +4358,14 @@ function fcDueBreakdown(){
     }
     due.forEach(d=>{delete d.c;reviews.push(d);});
   };
-  wordList.forEach(w=>addWord(w,[st.fc[fcKey(w.id,'se')],st.fc[fcKey(w.id,'es')]],true));
-  // verbs are only added to FC when explicitly seeded; no auto-new
+  const seenInf=new Set();
+  wordList.forEach(w=>{
+    seenInf.add((w.l||'').toLowerCase().trim());
+    addWord(w,[st.fc[fcKey(w.id,'se')],st.fc[fcKey(w.id,'es')]],true);
+  });
+  // verbs are only added to FC when explicitly seeded (skip if already in unit words)
   VERBS.forEach(v=>{
+    if(seenInf.has((v.inf||'').toLowerCase().trim()))return;
     const vId='v_'+v.inf;
     addWord({id:vId,l:v.inf,e:v.en,em:v.em,s:v.inf},[st.fc[vId+'_se'],st.fc[vId+'_es']],false);
   });
@@ -4574,20 +4658,23 @@ function _mcEligibleCards(){
   return out;
 }
 
+let _mcRecent=new Set();
 // Build a session: 5 rounds × 5 pairs. Each round has a random direction.
-// Returns null if not enough eligible cards (need ≥10 to unlock).
+// Rotates past recently matched words so consecutive sessions feel fresh.
 function buildMatchSession(){
   const eligible=_mcEligibleCards();
   if(eligible.length<10)return null;
-  // Take up to 25, with some randomization within the top half so it's not identical session-to-session
-  const topHalf=eligible.slice(0,Math.max(25,Math.floor(eligible.length/2)));
+  const fresh=eligible.filter(x=>!_mcRecent.has(x.word.id));
+  const recent=eligible.filter(x=>_mcRecent.has(x.word.id));
+  const ordered=[...fresh,...recent];
+  const topHalf=ordered.slice(0,Math.max(25,Math.floor(ordered.length*0.65)));
   const picked=[];
   const pool=[...topHalf];
   while(picked.length<25&&pool.length>0){
-    // Bias: ~70% chance pick from top 5 of pool, else random
-    const idx=Math.random()<0.7?Math.min(Math.floor(Math.random()*5),pool.length-1):Math.floor(Math.random()*pool.length);
+    const idx=Math.random()<0.55?Math.min(Math.floor(Math.random()*8),pool.length-1):Math.floor(Math.random()*pool.length);
     picked.push(pool.splice(idx,1)[0]);
   }
+  _mcRecent=new Set(picked.map(x=>x.word.id));
   // If we have fewer than 25 eligible, just use what we have (in groups of 5; trim if odd)
   const groupSize=5;
   const groupCount=Math.floor(picked.length/groupSize);
@@ -4902,12 +4989,15 @@ function _czVocabWeight(it){
   if(c&&(c.due!==0||c.reps>0))return 3+((c.lapses||0)>=2?2:0);
   return 1;
 }
+let _czRecent=new Set();
 // Grammar items: unseen 2, last answer wrong 4, right once 1, right twice+ 0.35 —
-// a missed rule keeps coming back, a mastered one fades.
+// items seen in the immediately preceding round get a strong cooldown so back-to-back
+// rounds always bring fresh sentences.
 function _czGrammarWeight(it){
   const r=(st.czg||{})[it.src];
-  if(!r||!r.n)return 2;
-  return r.ok===0?4:r.ok===1?1:0.35;
+  let w=(!r||!r.n)?2:(r.ok===0?4:r.ok===1?1:0.35);
+  if(_czRecent.has(it.src))w*=0.15;
+  return w;
 }
 // Weighted sample without replacement, one item per source sentence.
 function _czSample(pool,n,weightFn,used){
@@ -4941,13 +5031,17 @@ function buildClozeSession(n,focus){
   const gram=czGrammarItems();
   if(focus&&focus!=='mixed'&&CZ_GROUPS[focus]){
     const pool=gram.filter(it=>CZ_GROUPS[focus].includes(it.g));
-    return _czSample(atLevel(pool,n),n,_czGrammarWeight);
+    const res=_czSample(atLevel(pool,n),n,_czGrammarWeight);
+    _czRecent=new Set(res.map(x=>x.src));
+    return res;
   }
   const used=new Set();
   const nG=gram.length?Math.round(n*0.6):0;
   const g=_czSample(atLevel(gram,nG),nG,_czGrammarWeight,used);
   const v=_czSample(atLevel(czItems(),n-g.length),n-g.length,_czVocabWeight,used);
-  return S.sh([...g,...v]);
+  const res=S.sh([...g,...v]);
+  _czRecent=new Set(res.map(x=>x.src));
+  return res;
 }
 // Three wrong options that target the grammar point: other case forms of the
 // same noun, other persons of the same verb (or genders of its participle),
@@ -5042,7 +5136,7 @@ function sxSearch(query){
 
 // ═══════════════ AUDIO (effects only) ═══════════════
 let actx=null;
-function ac(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
+function ac(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume().catch(()=>{});return actx;}
 function tone(f,d,t,v){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.15;g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime);o.stop(c.currentTime+d);}catch(e){}}
 function sOk(){tone(523,.12,'sine',.2);setTimeout(()=>tone(659,.15,'sine',.2),100);setTimeout(()=>tone(784,.2,'sine',.15),200)}
 function sNo(){tone(200,.15,'sawtooth',.12);setTimeout(()=>tone(180,.25,'sawtooth',.1),120)}
@@ -5060,16 +5154,10 @@ goScr(id){
   if(id!=='prof')_unmountAuthForm('pf');
   if(id!=='splash')_unmountAuthForm('sp');
   if(id==='prof'&&!fbUser&&!GUEST)_mountAuthForm('pf');
-  const apply=()=>{
-    document.querySelectorAll('.sc').forEach(s=>s.classList.remove('act'));
-    document.getElementById(id).classList.add('act');
-  };
-  // Use View Transitions API when available for native-feeling cross-fade
-  if(document.startViewTransition&&!REDUCED_MOTION){
-    document.startViewTransition(apply);
-  }else{
-    apply();
-  }
+  const target=document.getElementById(id);
+  if(!target||target.classList.contains('act'))return;
+  document.querySelectorAll('.sc.act').forEach(s=>s.classList.remove('act'));
+  target.classList.add('act');
 },
 
 goHome(){this.updH();this.goScr('home');this.setLearnMode(st._learnMode||'today');this._italianNotice();},
@@ -5589,7 +5677,7 @@ renderFcCard(){
     if(introCtx)h+='<div class="fc-ctx"><div class="fc-ctx-sr">'+fcHighlight(introCtx.tl,w.l)+spkBtn(introCtx.tl,'sr','spk-sm spk-ctx')+'</div><div class="fc-ctx-en">'+esc(introCtx.en)+'</div>'+ttCredit(introCtx.tt)+'</div>';
     h+='<button class="fc-intro-cta" onclick="S.gotItFc()">Learn this word</button>';
     h+='<button class="fc-intro-alt" onclick="S.knowItFc()">I already know this (skip to 4d)</button>';
-    h+='<div class="fc-intro-hint">Tap "Learn" to test recall in 10 minutes, or skip straight to 4 days if you know it.</div>';
+    h+='<div class="fc-intro-hint">Tap "Learn" to test recall tomorrow, or skip straight to 4 days if you know it.</div>';
     h+='</div>';
     document.getElementById('fc-body').innerHTML=h;
     speakWord(w);
@@ -5620,11 +5708,12 @@ renderFcCard(){
   if(ctx)h+='<div class="fc-ctx"><div class="fc-ctx-sr">'+fcHighlight(ctx.tl,w.l)+spkBtn(ctx.tl,'sr','spk-sm spk-ctx')+'</div><div class="fc-ctx-en">'+esc(ctx.en)+'</div>'+ttCredit(ctx.tt)+'</div>';
   h+='</div>';
   h+='</div></div>';
+  card._testedNew=!!metBefore;
   h+='<div class="fc-ratings" id="fc-ratings" style="display:none">';
-  h+='<button class="fc-rate-btn r-again" onclick="S.rateFc(0)">Again<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,0)+'</span></button>';
-  h+='<button class="fc-rate-btn r-hard" onclick="S.rateFc(1)">Hard<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,1)+'</span></button>';
-  h+='<button class="fc-rate-btn r-good" onclick="S.rateFc(2)">Good<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,2)+'</span></button>';
-  h+='<button class="fc-rate-btn r-easy" onclick="S.rateFc(3)">Easy<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,3)+'</span></button>';
+  h+='<button class="fc-rate-btn r-again" onclick="S.rateFc(0)">Again<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,0,metBefore)+'</span></button>';
+  h+='<button class="fc-rate-btn r-hard" onclick="S.rateFc(1)">Hard<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,1,metBefore)+'</span></button>';
+  h+='<button class="fc-rate-btn r-good" onclick="S.rateFc(2)">Good<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,2,metBefore)+'</span></button>';
+  h+='<button class="fc-rate-btn r-easy" onclick="S.rateFc(3)">Easy<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,3,metBefore)+'</span></button>';
   h+='</div>';
   document.getElementById('fc-body').innerHTML=h;
   if(isSE)speakWord(w);
@@ -5664,13 +5753,13 @@ flipFc(){
 
 rateFc(rating){
   const card=st.fcCards[st.fcIdx];
-  fcRate(card.word.id,card.dir,rating);
+  fcRate(card.word.id,card.dir,rating,!!card._testedNew);
   st.fcReviewed++;
   haptic(rating===0?'error':rating===3?'success':'ping');
   if(rating===0){
     st.fcAgainCount++;
     const insertAt=Math.min(st.fcIdx+3+Math.floor(Math.random()*3),st.fcCards.length);
-    st.fcCards.splice(insertAt,0,{...card,isNew:false});
+    st.fcCards.splice(insertAt,0,{...card,isNew:false,_testedNew:false});
   }else{
     st.fcCorrectCount++;
   }
@@ -5712,9 +5801,10 @@ finishFcSession(){
   if(curLang==='sr'&&typeof czItems==='function'&&czItems().length>=10){
     clozeBtn='<button class="btn-cta purple sm" onclick="S.exitFc();setTimeout(()=>{S.setLearnMode(\'cloze\');S.startClozeSession(10,\'mixed\');},50)">✏️ Practice in context</button>';
   }
-  const left=fcDueBreakdown().all.length;
+  const bdLeft=fcDueBreakdown();
+  const left=bdLeft.all.length;
   if(left>0){
-    h+='<button class="btn-cta" onclick="S.startFcSession()">Next '+fcBuildSession().cards.length+' cards → <span style="font-weight:600;opacity:.8;text-transform:none;letter-spacing:0">('+left+' still due)</span></button>';
+    h+='<button class="btn-cta" onclick="S.startFcSession()">Next '+fcBuildSession(bdLeft).cards.length+' cards → <span style="font-weight:600;opacity:.8;text-transform:none;letter-spacing:0">('+left+' still due)</span></button>';
     h+=matchBtn;
     h+=clozeBtn;
     h+='<button class="btn-soft" onclick="S.exitFc()">Done for now</button>';
@@ -7357,17 +7447,21 @@ startL(uid,opts){
 
 genEx(u){
   const w=u.lessonWords||u.words,ex=[];
-  ex.push(this.mkMC(w,'se'));ex.push(this.mkEm(w));
-  const ph1=this.mkPh(u);if(ph1)ex.push(ph1);
-  ex.push(this.mkMC(w,'es'));ex.push(this.mkMa(w));ex.push(this.mkMC(w,'se'));
-  const ph2=this.mkPh(u);if(ph2)ex.push(ph2);
-  ex.push(this.mkTy(w));ex.push(this.mkWB(w));ex.push(this.mkMC(w,'es'));
-  ex.push(this.mkMC(w,'se'));ex.push(this.mkMa(w));
+  let bag=[];
+  const nextW=()=>{if(!bag.length)bag=this.sh(w);return bag.pop();};
+  const phBag=this.sh(u.phrases||[]);
+  const nextPh=()=>phBag.length?this.mkPh(u,phBag.pop()):null;
+  ex.push(this.mkMC(w,'se',nextW()));ex.push(this.mkEm(w,nextW()));
+  const ph1=nextPh();if(ph1)ex.push(ph1);
+  ex.push(this.mkMC(w,'es',nextW()));ex.push(this.mkMa(w));ex.push(this.mkMC(w,'se',nextW()));
+  const ph2=nextPh();if(ph2)ex.push(ph2);
+  ex.push(this.mkTy(w,nextW()));ex.push(this.mkWB(w,nextW()));ex.push(this.mkMC(w,'es',nextW()));
+  ex.push(this.mkMC(w,'se',nextW()));ex.push(this.mkMa(w));
   return ex;
 },
 
-mkMC(words,dir){
-  const w=words[Math.floor(Math.random()*words.length)];
+mkMC(words,dir,chosen){
+  const w=chosen||words[Math.floor(Math.random()*words.length)];
   const correct=dir==='se'?w.e:w.l;
   // Prefer distractors from same unit, fill rest from global pool
   const unitPool=words.filter(x=>dir==='se'?x.e!==w.e:x.l!==w.l);
@@ -7382,18 +7476,18 @@ mkMC(words,dir){
   return{type:'mc',dir,word:w,opts,ci:opts.indexOf(correct),prompt:dir==='se'?'What does this mean?':'How do you say this in '+langName()+'?'};
 },
 
-mkEm(words){
-  const w=words[Math.floor(Math.random()*words.length)];
+mkEm(words,chosen){
+  const w=chosen||words[Math.floor(Math.random()*words.length)];
   const distr=this.pk(words,3,[w]);const opts=this.sh([w,...distr]);
   return{type:'em',word:w,opts,ci:opts.findIndex(x=>x.id===w.id)};
 },
 
 mkMa(words){return{type:'ma',pairs:this.sh(words).slice(0,5)};},
 
-mkTy(words){const w=words[Math.floor(Math.random()*words.length)];return{type:'ty',word:w,ans:w.e.toLowerCase()};},
+mkTy(words,chosen){const w=chosen||words[Math.floor(Math.random()*words.length)];return{type:'ty',word:w,ans:w.e.toLowerCase()};},
 
-mkWB(words){
-  const w=words[Math.floor(Math.random()*words.length)];
+mkWB(words,chosen){
+  const w=chosen||words[Math.floor(Math.random()*words.length)];
   const parts=w.l.split(' ');
   const need=parts.length===1?3:2;
   const used=new Set(parts.map(x=>normSR(x)));
@@ -7404,9 +7498,9 @@ mkWB(words){
   return{type:'wb',word:w,chips:this.sh([...parts,...distr]),cp:parts};
 },
 
-mkPh(unit){
+mkPh(unit,chosenPh){
   const phrases=unit.phrases||[];if(!phrases.length)return null;
-  const ph=phrases[Math.floor(Math.random()*phrases.length)];
+  const ph=chosenPh||phrases[Math.floor(Math.random()*phrases.length)];
   // Distractors: other phrases from same unit first, then global
   const unitD=this.sh(phrases.filter(x=>x.en!==ph.en)).slice(0,3).map(x=>x.en);
   let distr=unitD;
@@ -7811,6 +7905,7 @@ showComp(){
   const wasNew=!st.completed.includes(st.unit.id)&&!testFailed;
   if(wasNew){st.completed.push(st.unit.id);
     st.unit.words.forEach(w=>{['se','es'].forEach(dir=>{const k=fcKey(w.id,dir);if(!st.fc[k])st.fc[k]={ease:2.5,ivl:0,due:0,reps:0};});});
+    _fcRev++;
   }
   const streakHit=bumpStreak();
   // Track per-unit best accuracy for star ratings
