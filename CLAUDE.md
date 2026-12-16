@@ -1,6 +1,6 @@
 # Zeka — project guide for Claude
 
-Read this first in every session (desktop, cloud or phone). It replaces the May 2026 notes and is kept in git so
+Read this first in every session (desktop, cloud or phone). `HANDOVER.md` has the handover summary and file map. It replaces the May 2026 notes and is kept in git so
 cloud sessions get it too. Update it when something here stops being true.
 
 ## What Zeka is

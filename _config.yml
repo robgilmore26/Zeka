@@ -3,6 +3,8 @@
 # turned into web pages, so keep internal notes, design docs and tools out.
 exclude:
   - CLAUDE.md
+  - HANDOVER.md
+  - GEMINI.md
   - CAPACITOR.md
   - README.md
   - docs
