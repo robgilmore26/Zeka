@@ -705,6 +705,7 @@ body{font-family:var(--font);background:radial-gradient(ellipse at 80% -10%,rgba
 
 /* Sentence drill */
 .sent-phase{width:100%;max-width:420px}
+.sent-phase .vd-next{max-width:none}
 .sent-lvl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text-3);text-align:center}
 .sent-en{font-size:14px;color:var(--text-2);text-align:center;margin-top:8px;font-style:italic;line-height:1.4}
 .sent-display{font-family:var(--font-display);font-size:22px;line-height:1.8;color:var(--text-1);background:var(--surface);border:1px solid var(--divider);border-radius:16px;padding:22px 20px;margin-top:18px;text-align:center;letter-spacing:-.01em;display:block;word-spacing:.05em}
@@ -1043,8 +1044,8 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
 .pr-list{display:flex;flex-direction:column;gap:10px;padding:4px 20px calc(92px + env(safe-area-inset-bottom,0px));flex:1;overflow-y:auto;scrollbar-width:none}
 .pr-list > *{flex-shrink:0}
 .pr-list::-webkit-scrollbar{display:none}
-#pg-body,#prof > div,#fc-home,#cloze-home,#grammar-home,#sentence-home,#match-home,#reading-home,#listening-home,.sx-body,.qs-body,.vd-body{scrollbar-width:none}
-#pg-body::-webkit-scrollbar,#prof > div::-webkit-scrollbar,#fc-home::-webkit-scrollbar,#cloze-home::-webkit-scrollbar,#grammar-home::-webkit-scrollbar,#sentence-home::-webkit-scrollbar,#match-home::-webkit-scrollbar,#reading-home::-webkit-scrollbar,#listening-home::-webkit-scrollbar,.sx-body::-webkit-scrollbar,.qs-body::-webkit-scrollbar,.vd-body::-webkit-scrollbar{display:none}
+#pg-body,#prof > div,#fc-home,#cloze-home,#grammar-home,#sentence-home,#match-home,#reading-home,#listening-home,#roleplay-home,.sx-body,.qs-body,.vd-body,.rp-log{scrollbar-width:none}
+#pg-body::-webkit-scrollbar,#prof > div::-webkit-scrollbar,#fc-home::-webkit-scrollbar,#cloze-home::-webkit-scrollbar,#grammar-home::-webkit-scrollbar,#sentence-home::-webkit-scrollbar,#match-home::-webkit-scrollbar,#reading-home::-webkit-scrollbar,#listening-home::-webkit-scrollbar,#roleplay-home::-webkit-scrollbar,.sx-body::-webkit-scrollbar,.qs-body::-webkit-scrollbar,.vd-body::-webkit-scrollbar,.rp-log::-webkit-scrollbar{display:none}
 .pr-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:var(--surface);border:1px solid var(--divider);border-radius:20px;color:var(--text-1);text-align:left;cursor:pointer;transition:transform .1s}
 .pr-row:active{transform:scale(.985)}
 .pr-row-b{flex:1;min-width:0}
@@ -1115,6 +1116,48 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
 .qs-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface);padding:4px;border-radius:14px;border:1px solid var(--divider)}
 .qs-tier{padding:8px 6px;border:none;border-radius:10px;background:transparent;color:var(--text-2);font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
 .qs-tier.on{background:var(--accent);color:#fff}
+/* Top-bar Case Rules pill + Retry pill + Case Cheat Sheet + Roleplay + Trigger Drill + Flashcard Swipe */
+.top-rules{padding:6px 11px;border-radius:999px;border:1px solid rgba(244,184,96,.35);background:var(--gold-soft);color:var(--gold);font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.top-rules:active{transform:scale(.95)}
+.retry-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:var(--gold-soft);border:1px solid rgba(244,184,96,.35);color:var(--gold);font-size:11px;font-weight:800;margin:0 auto 8px}
+.cs-sheet-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.cs-sheet-row{background:var(--surface-raised);border:1px solid var(--divider);border-left:3px solid var(--accent);border-radius:14px;padding:12px 14px}
+.cs-sheet-row.hi{border-left-color:var(--gold);background:linear-gradient(135deg,rgba(244,184,96,.12),var(--surface-raised))}
+.cs-sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.cs-sheet-name{font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--text-1)}
+.cs-sheet-q{font-size:11px;font-weight:700;color:var(--accent-ink)}
+.cs-sheet-trig{font-size:12px;color:var(--text-2);line-height:1.4;margin-bottom:6px}
+.cs-sheet-ex{font-size:12px;color:var(--text-1);font-weight:600;line-height:1.45;background:rgba(0,0,0,.22);border-radius:9px;padding:7px 10px}
+/* Roleplay ("Your Turn") */
+#roleplay-drill{background:transparent;color:var(--text-1)}
+.rp-log{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.rp-scene-bar{text-align:center;font-size:12px;font-weight:700;color:var(--text-3);padding:4px 0 6px}
+.rp-en-chip{margin-left:6px;padding:2px 6px;border-radius:6px;border:1px solid var(--divider);background:rgba(255,255,255,.06);color:var(--text-3);font-size:10px;font-weight:800;cursor:pointer;vertical-align:middle}
+.rp-panel{padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--divider);display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 28px rgba(0,0,0,.3)}
+.rp-turn-lbl{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-ink)}
+.rp-prompt{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text-1);line-height:1.28}
+.rp-reveal-box{background:var(--green-soft);border:1.5px solid var(--green);border-radius:16px;padding:13px 15px}
+.rp-reveal-sr{font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--text-1);line-height:1.3}
+.rp-stage-hdr{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);margin:18px 0 8px}
+/* 60s Spot the Trigger drill */
+#trigger-drill{background:transparent;color:var(--text-1)}
+.tr-card{background:var(--surface);border:1px solid var(--divider);border-radius:22px;padding:22px 18px;text-align:center;margin-top:8px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.tr-cue{font-family:var(--font-display);font-size:30px;font-weight:900;color:var(--text-1);line-height:1.2;letter-spacing:-.01em}
+.tr-en{font-size:14px;color:var(--text-2);margin-top:8px;line-height:1.4}
+.tr-opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.tr-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 15px;border:1.5px solid var(--divider);border-radius:14px;background:var(--surface);color:var(--text-1);font-size:14px;font-weight:800;cursor:pointer;text-align:left;transition:.12s}
+.tr-opt:active{transform:scale(.98)}
+.tr-opt span.tr-sub{font-size:12px;font-weight:600;color:var(--text-2)}
+.tr-opt.cor{border-color:var(--green);background:rgba(94,194,105,.18);color:var(--green-ink)}
+.tr-opt.inc{border-color:var(--red);background:rgba(242,109,109,.15);color:var(--red-ink)}
+.tr-opt:disabled{cursor:default}
+/* Flashcard swipe feedback */
+.fc-card-wrap{position:relative;touch-action:pan-y}
+.fc-swipe-badge{position:absolute;top:16px;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;pointer-events:none;opacity:0;z-index:10;border:2px solid currentColor}
+.fc-swipe-badge.good{left:16px;color:var(--green-ink);background:rgba(20,42,26,.92);border-color:var(--green);transform:rotate(-8deg)}
+.fc-swipe-badge.again{right:16px;color:var(--red-ink);background:rgba(50,20,24,.92);border-color:var(--red);transform:rotate(8deg)}
+.fc-swipe-hint{font-size:11.5px;color:var(--text-3);margin-top:10px;text-align:center}
+.pg-grace{font-size:10px;color:var(--green-ink);margin-top:4px;font-weight:700}
 </style>
 </head>
 <body class="on-splash">
@@ -1199,6 +1242,7 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
   <div id="cloze-home" style="display:none;flex:1;overflow-y:auto;padding:10px 20px calc(92px + env(safe-area-inset-bottom,0px))"></div>
   <div id="reading-home" style="display:none;flex:1;overflow-y:auto;padding:10px 20px calc(92px + env(safe-area-inset-bottom,0px))"></div>
   <div id="listening-home" style="display:none;flex:1;overflow-y:auto;padding:10px 20px calc(92px + env(safe-area-inset-bottom,0px))"></div>
+  <div id="roleplay-home" style="display:none;flex:1;overflow-y:auto;padding:10px 20px calc(92px + env(safe-area-inset-bottom,0px))"></div>
   <div class="bnav" id="home-bnav">
     <button class="ni act" data-nav="today" onclick="S.goToday()"><span class="ni-i" data-icon="today"></span><span class="ni-l">Today</span></button>
     <button class="ni" data-nav="course" onclick="S.goCourse()"><span class="ni-i" data-icon="book"></span><span class="ni-l">Course</span></button>
@@ -1250,7 +1294,7 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
   <div class="vd-top">
     <button class="xbtn" onclick="S.exitVerb()"><span data-icon="x"></span></button>
     <div class="vd-count" id="vd-count">0 / 0</div>
-    <div style="width:32px"></div>
+    <button class="top-rules" onclick="S.openCaseSheet()">Rules</button>
   </div>
   <div class="vd-body" id="vd-body"></div>
 </div>
@@ -1259,7 +1303,7 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
   <div class="vd-top">
     <button class="xbtn" onclick="S.exitCase()"><span data-icon="x"></span></button>
     <div class="vd-count" id="cs-count">0 / 0</div>
-    <div style="width:32px"></div>
+    <button class="top-rules" onclick="S.openCaseSheet()">Rules</button>
   </div>
   <div class="vd-body" id="cs-body"></div>
 </div>
@@ -1268,7 +1312,7 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
   <div class="vd-top">
     <button class="xbtn" onclick="S.exitSent()"><span data-icon="x"></span></button>
     <div class="vd-count" id="sn-count">0 / 0</div>
-    <div style="width:32px"></div>
+    <button class="top-rules" onclick="S.openCaseSheet()">Rules</button>
   </div>
   <div class="vd-body" id="sn-body"></div>
 </div>
@@ -1277,7 +1321,7 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
   <div class="vd-top">
     <button class="xbtn" onclick="S.exitCloze()"><span data-icon="x"></span></button>
     <div class="vd-count" id="cz-count">0 / 0</div>
-    <div style="width:32px"></div>
+    <button class="top-rules" onclick="S.openCaseSheet(st.czCurFocus)">Rules</button>
   </div>
   <div class="vd-body" id="cz-body"></div>
 </div>
@@ -1295,9 +1339,28 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
   <div class="vd-top">
     <button class="xbtn" onclick="S.exitQuickSpeak()"><span data-icon="x"></span></button>
     <div class="vd-count" id="qs-count">Say it out loud · 1 / 5</div>
-    <div style="width:32px"></div>
+    <button class="top-rules" onclick="S.openCaseSheet()">Rules</button>
   </div>
   <div class="qs-body" id="qs-body"></div>
+</div>
+
+<div class="sc" id="roleplay-drill">
+  <div class="vd-top">
+    <button class="xbtn" onclick="S.exitRoleplay()"><span data-icon="x"></span></button>
+    <div class="vd-count" id="rp-count">Your Turn</div>
+    <button class="top-rules" onclick="S.openCaseSheet()">Rules</button>
+  </div>
+  <div class="rp-log" id="rp-log"></div>
+  <div class="rp-panel" id="rp-panel"></div>
+</div>
+
+<div class="sc" id="trigger-drill">
+  <div class="vd-top">
+    <button class="xbtn" onclick="S.exitTriggerDrill()"><span data-icon="x"></span></button>
+    <div class="vd-count" id="tr-count">Trigger Quiz · 1 / 8</div>
+    <button class="top-rules" onclick="S.openCaseSheet()">Rules</button>
+  </div>
+  <div class="vd-body" id="tr-body"></div>
 </div>
 
 <div class="sc" id="speak">
@@ -1318,7 +1381,7 @@ html.pwa-standalone #scr{border-radius:0;height:100%}
   <div class="vd-top">
     <button class="xbtn" onclick="S.exitReading()"><span data-icon="x"></span></button>
     <div class="vd-count" id="rd-title"></div>
-    <div style="width:32px"></div>
+    <button class="top-rules" onclick="S.openCaseSheet()">Rules</button>
   </div>
   <div class="rd-body" id="rd-body"></div>
   <div class="rd-bar" id="rd-bar" style="display:none"></div>
@@ -2983,13 +3046,31 @@ function zekaHtml(msg,size){
   return '<img src="'+ZEKA_ICON+'" alt="Zeka" class="zeka-face '+cls+'">'+(msg?'<div class="zeka-speak">'+esc(msg)+'</div>':'');
 }
 const STREAK_MILES=[3,7,14,30,100];
+// ISO week key (Monday-start, e.g. "2026-W51") for the 1 free weekly streak rest day.
+function _isoWeekKey(date){
+  const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  const day=(d.getDay()+6)%7;
+  d.setDate(d.getDate()-day+3);
+  const jan4=new Date(d.getFullYear(),0,4);
+  const w=1+Math.round(((d-jan4)/864e5-3+(jan4.getDay()+6)%7)/7);
+  return d.getFullYear()+'-W'+String(w).padStart(2,'0');
+}
 function bumpStreak(){
   const today=new Date().toDateString();
   if(st.lastDate===today)return null;
-  // Missed a full day (or more) since the last activity → streak restarts.
-  // Previously this check only ran at load, so a session that stayed open
-  // across a skipped day kept incrementing a stale streak.
-  if(st.lastDate){const gap=Math.floor((new Date(today)-new Date(st.lastDate))/864e5);if(gap>1)st.streak=0;}
+  if(st.lastDate){
+    const gap=Math.round((new Date(today)-new Date(st.lastDate))/864e5);
+    const wk=_isoWeekKey(new Date(today));
+    if(gap===2&&st.streak>0&&st.streakGraceWeek!==wk){
+      // 1 free weekly rest day saves the streak
+      st.streakGraceWeek=wk;
+      st._gracePending=false;
+      if(typeof S!=='undefined'&&S.toast)S.toast('🛡️ Weekly rest day saved your streak!');
+    }else if(gap>1){
+      st.streak=0;
+      st._gracePending=false;
+    }
+  }
   const prev=st.streak;
   st.streak++;
   st.lastDate=today;
@@ -3567,7 +3648,7 @@ function getStateData(){
     completed:st.completed,ws:st.ws,hearts:st.hearts,fc:st.fc,firsts:st.firsts,uacc:st.uacc,
     fcNewToday:st.fcNewToday,fcReviewedToday:st.fcReviewedToday,fcNewDate:st.fcNewDate,fcNewLimit:st.fcNewLimit,fcSourceMode:st.fcSourceMode,
     sentDoneToday:st.sentDoneToday,sentDoneDate:st.sentDoneDate,
-    vbTense:st.vbTense,clozeMode:st.clozeMode,readDone:st.readDone,today:st.today,czFocus:st.czFocus,czLv:st.czLv,czStep:st.czStep,czg:st.czg,qsLv:st.qsLv,spWarm:st.spWarm,voiceAuto:st.voiceAuto,fcAlgo:st.fcAlgo,fcCatchupSkip:st.fcCatchupSkip,savedAt:st.savedAt,gender:st.gender,speak:st.speak};
+    vbTense:st.vbTense,clozeMode:st.clozeMode,readDone:st.readDone,rpDone:st.rpDone,streakGraceWeek:st.streakGraceWeek,today:st.today,czFocus:st.czFocus,czLv:st.czLv,czStep:st.czStep,czg:st.czg,qsLv:st.qsLv,spWarm:st.spWarm,voiceAuto:st.voiceAuto,fcAlgo:st.fcAlgo,fcCatchupSkip:st.fcCatchupSkip,savedAt:st.savedAt,gender:st.gender,speak:st.speak};
 }
 function applyStateData(p){
   st.elo=p.elo||1000;st.xp=p.xp||0;st.streak=p.streak||0;st.lastDate=p.lastDate||null;
@@ -3599,10 +3680,18 @@ function applyStateData(p){
   }
   st.fcAlgo=2;
   st.readDone=Array.isArray(p.readDone)?p.readDone:[];
+  st.rpDone=Array.isArray(p.rpDone)?p.rpDone:[];
+  st.streakGraceWeek=typeof p.streakGraceWeek==='string'?p.streakGraceWeek:'';
   st.today=(p.today&&typeof p.today==='object')?Object.assign({d:'',m:0,c:0,r:0,s:0,v:0,xp:0},p.today):{d:'',m:0,c:0,r:0,s:0,v:0,xp:0};
   st.firsts=Object.assign({lesson:false,flashcard:false,verb:false,caseDrill:false,keepGoing:false},p.firsts||{});
   const today=new Date().toDateString();
-  if(st.lastDate){const d=Math.floor((new Date(today)-new Date(st.lastDate))/864e5);if(d>1)st.streak=0;}
+  st._gracePending=false;
+  if(st.lastDate){
+    const d=Math.round((new Date(today)-new Date(st.lastDate))/864e5);
+    const wk=_isoWeekKey(new Date(today));
+    if(d===2&&st.streak>0&&st.streakGraceWeek!==wk){st._gracePending=true;}
+    else if(d>1){st.streak=0;}
+  }
 }
 
 // Card-by-card merge of two flashcard maps: the copy rated most recently wins
@@ -3628,13 +3717,13 @@ function _syncGender(){const g=st.gender||'b';if(g!==ZK_GENDER){ZK_GENDER=g;if(U
 function _mergeState(nw,old){
   const d=JSON.parse(JSON.stringify(nw||{}));old=old||{};let changed=false;
   const union=k=>{const set=new Set(d[k]||[]);(old[k]||[]).forEach(x=>{if(!set.has(x)){set.add(x);changed=true;}});d[k]=[...set];};
-  union('completed');union('readDone');
+  union('completed');union('readDone');union('rpDone');
   const maxMap=(k,score)=>{d[k]=d[k]||{};const o=old[k]||{};for(const id in o){if(!d[k][id]||score(o[id])>score(d[k][id])){d[k][id]=o[id];changed=true;}}};
   maxMap('uacc',v=>v||0);
   maxMap('ws',v=>(v&&v.s)||0);
   maxMap('czg',v=>(v&&v.n)||0);
   maxMap('spWarm',v=>(v&&v.n)||0);
-  ['czLv','czStep','qsLv'].forEach(k=>{if(!d[k]&&old[k]){d[k]=old[k];changed=true;}});
+  ['czLv','czStep','qsLv','streakGraceWeek'].forEach(k=>{if(!d[k]&&old[k]){d[k]=old[k];changed=true;}});
   // Speaking sessions and the mistakes log only grow: keep both copies' entries
   if(old.speak){
     d.speak=d.speak||{rate:0.85,eng:true,sessions:[],mistakes:[]};
@@ -3995,7 +4084,7 @@ async function fbGetPendingRequests(){
 // ═══════════════ STATE ═══════════════
 let st={elo:1000,xp:0,streak:0,lastDate:null,hearts:5,completed:[],ws:{},fc:{},uacc:{},
   fcNewToday:0,fcReviewedToday:0,fcNewDate:'',fcNewLimit:10,fcSourceMode:'all',
-  vbTense:'present',clozeMode:'tap',readDone:[],today:{d:'',m:0,c:0,r:0,s:0,v:0,xp:0},czFocus:'loc',czLv:'A1',czStep:'loc',czg:{},qsLv:'starter',spWarm:{},voiceAuto:true,fcAlgo:2,fcCatchupSkip:'',savedAt:0,gender:'',speak:{rate:0.85,eng:true,sessions:[],mistakes:[]},
+  vbTense:'present',clozeMode:'tap',readDone:[],rpDone:[],streakGraceWeek:'',today:{d:'',m:0,c:0,r:0,s:0,v:0,xp:0},czFocus:'loc',czLv:'A1',czStep:'loc',czg:{},qsLv:'starter',spWarm:{},voiceAuto:true,fcAlgo:2,fcCatchupSkip:'',savedAt:0,gender:'',speak:{rate:0.85,eng:true,sessions:[],mistakes:[]},
   firsts:{lesson:false,flashcard:false,verb:false,caseDrill:false,keepGoing:false},
   unit:null,ei:0,exs:[],lxp:0,lcor:0,ltot:0,lelo:0,selIdx:-1,answered:false,matchSt:null,wbAns:[],wbUsed:null,
   fcCards:[],fcIdx:0,fcFlipped:false,fcReviewed:0,fcAgainCount:0,fcCorrectCount:0,
@@ -4938,6 +5027,34 @@ const CASE_STEPS=[
    rules:['Where? u/na → -i / -u · What / motion → -u / same','With (sa) → -om · Without/from → -e / -a · To whom → -i / -u'],
    hint:'Spot the trigger word first (u/na, sa, bez/od/kod, or direct object) to pick the case.'}
 ];
+// 60-second "Spot the Trigger" reflex drill: 25 unambiguous Belgrade trigger chunks across the 5 everyday cases.
+const TRIGGER_SR=[
+  {id:1,cue:'u ___',en:'in the city (where?)',g:'loc',ex:'u gradu',why:'u + where something is → Locative (-u / -i)'},
+  {id:2,cue:'na ___',en:'at work (where?)',g:'loc',ex:'na poslu',why:'na + stationary location → Locative (-u / -i)'},
+  {id:3,cue:'u ___',en:'in school (where?)',g:'loc',ex:'u školi',why:'u + where something is → Locative (-a → -i)'},
+  {id:4,cue:'na ___',en:'on the table (where?)',g:'loc',ex:'na stolu',why:'na + stationary location → Locative (sto → na stolu)'},
+  {id:5,cue:'u ___',en:'in Belgrade (where?)',g:'loc',ex:'u Beogradu',why:'u + city where you are → Locative (-u)'},
+  {id:6,cue:'pijem ___',en:'I drink coffee (direct object)',g:'acc',ex:'pijem kafu',why:'Direct object of a verb → Accusative (-a → -u)'},
+  {id:7,cue:'idem u ___',en:'I am going to school (moving to)',g:'acc',ex:'idem u školu',why:'u + movement toward a place → Accusative (-a → -u)'},
+  {id:8,cue:'vidim ___',en:'I see my brother (direct object)',g:'acc',ex:'vidim brata',why:'Direct object (male person) → Accusative (+ -a)'},
+  {id:9,cue:'čitam ___',en:'I read a book (direct object)',g:'acc',ex:'čitam knjigu',why:'Direct object of čitati → Accusative (-a → -u)'},
+  {id:10,cue:'idem na ___',en:'I am going to work (moving to)',g:'acc',ex:'idem na posao',why:'na + movement toward a place → Accusative'},
+  {id:11,cue:'sa ___',en:'with milk',g:'ins',ex:'sa mlekom',why:'After sa (with) → Instrumental (-om)'},
+  {id:12,cue:'sa ___',en:'with Ana',g:'ins',ex:'sa Anom',why:'After sa (with a person) → Instrumental (-a → -om)'},
+  {id:13,cue:'plaćam ___',en:'I pay by card',g:'ins',ex:'plaćam karticom',why:'How you pay (no sa needed) → Instrumental (-a → -om)'},
+  {id:14,cue:'idem ___',en:'I go by bus',g:'ins',ex:'idem autobusom',why:'How you travel (no sa needed) → Instrumental (-om)'},
+  {id:15,cue:'sa ___',en:'with my sister',g:'ins',ex:'sa sestrom',why:'After sa (with) → Instrumental (-a → -om)'},
+  {id:16,cue:'bez ___',en:'without sugar',g:'gen',ex:'bez šećera',why:'After bez (without) → Genitive (consonant → -a)'},
+  {id:17,cue:'od ___',en:'from home (work from home)',g:'gen',ex:'radim od kuće',why:'After od (from) → Genitive (-a → -e)'},
+  {id:18,cue:'kod ___',en:'at the doctor\'s',g:'gen',ex:'kod lekara',why:'After kod (at someone\'s) → Genitive (+ -a)'},
+  {id:19,cue:'nema ___',en:'there is no water',g:'gen',ex:'nema vode',why:'After nema (no / none) → Genitive (-a → -e)'},
+  {id:20,cue:'iz ___',en:'from Serbia',g:'gen',ex:'iz Srbije',why:'After iz (from / out of) → Genitive (-a → -e)'},
+  {id:21,cue:'dajem ___',en:'I give to my brother',g:'dat',ex:'dajem bratu',why:'Giving to someone → Dative (consonant → -u)'},
+  {id:22,cue:'pišem ___',en:'I write to Mom',g:'dat',ex:'pišem mami',why:'Writing to someone → Dative (-a → -i)'},
+  {id:23,cue:'pomažem ___',en:'I help my friend',g:'dat',ex:'pomažem prijatelju',why:'Helping someone → Dative (+ -u)'},
+  {id:24,cue:'___ se sviđa',en:'Ana likes... (to Ana it appeals)',g:'dat',ex:'Ani se sviđa',why:'Who likes something with sviđa se → Dative (-a → -i)'},
+  {id:25,cue:'kažem ___',en:'I tell Marko',g:'dat',ex:'kažem Marku',why:'Telling someone → Dative (-o → -u)'}
+];
 function currentCaseStep(){
   const id=st.czStep||'loc';
   return CASE_STEPS.find(x=>x.id===id)||CASE_STEPS[0];
@@ -5204,33 +5321,51 @@ renderToday(){
     h+='<div class="fc-backlog-btns"><button class="fc-backlog-go" onclick="S.smoothBacklog()">Spread over '+days+' day'+(days!==1?'s':'')+'</button><button class="fc-backlog-skip" onclick="S.hideBacklog()">Keep all due</button></div>';
     h+='</div>';
   }
-  // 1. Belgrade Dusk Hero: Guided Case Step (one pattern at a time + rule guide + hints)
+  // 1. Belgrade Dusk Hero: Guided Case Step (or weakest case automatically once ladder is done)
+  let heroStep=step,heroPill=t.c?'✓ Done today':step.step<=5?'Step '+step.step+' of 5':'Mix round',heroTitle=step.title,heroDesc=step.desc+' Quick rule card first, hints anytime.',heroBtn=t.c?'Practice 6 more →':'Start 6 sentences →',heroFocus=step.id;
+  if(step.id==='cases'){
+    const core=['loc','acc','ins','gen','dat'];
+    const weak=getCaseAccuracy().filter(x=>core.includes(x.g)&&x.seen>=2&&x.pct!==null&&x.pct<85).sort((a,b)=>a.pct-b.pct)[0];
+    if(weak){
+      const ws=CASE_STEPS.find(x=>x.id===weak.g);
+      if(ws){
+        heroStep=ws;heroFocus=ws.id;
+        heroPill=t.c?'✓ Done today':'Weakest case · '+weak.pct+'%';
+        heroTitle='Sharpen '+ws.name;
+        heroDesc=ws.desc+' Currently '+weak.pct+'% accuracy. 6 quick taps to lock it in.';
+        heroBtn=t.c?'Practice 6 more '+ws.name+' →':'Practice 6 '+ws.name+' sentences →';
+      }
+    }
+  }
   h+='<div class="td-hero">'+this._belgradeHeroSvg()+'<div class="td-hero-in">';
-  h+='<div class="td-hero-top"><span class="td-pill'+(t.c?' done':'')+'">'+(t.c?'✓ Done today':step.step<=5?'Step '+step.step+' of 5':'Mix round')+'</span>';
+  h+='<div class="td-hero-top"><span class="td-pill'+(t.c?' done':'')+'">'+esc(heroPill)+'</span>';
   h+='<span class="td-hero-meta">'+esc(lvLbl)+' · 6 short taps</span></div>';
-  h+='<div class="td-hero-t">'+esc(step.title)+'</div>';
-  h+='<div class="td-hero-d">'+esc(step.desc)+' Quick rule card first, hints anytime.</div>';
-  h+='<button class="td-hero-btn" onclick="S.startClozeSession(6,\''+step.id+'\')">'+(t.c?'Practice 6 more →':'Start 6 sentences →')+'</button>';
-  h+='<button class="td-hero-link" onclick="S.setLearnMode(\'cloze\')">Pick another case or level ›</button>';
+  h+='<div class="td-hero-t">'+esc(heroTitle)+'</div>';
+  h+='<div class="td-hero-d">'+esc(heroDesc)+'</div>';
+  h+='<button class="td-hero-btn" onclick="S.startClozeSession(6,\''+heroFocus+'\')">'+esc(heroBtn)+'</button>';
+  h+='<button class="td-hero-link" onclick="S.setLearnMode(\'cloze\')">Pick another case, trigger quiz, or level ›</button>';
   h+='</div></div>';
 
   // 2. Daily Rhythm Ring Card
+  const rhythmSub=st._gracePending&&st.streak>0
+    ?('🛡️ Weekly rest day saved your '+st.streak+'-day streak · finish 1 drill today')
+    :(doneCount===3?'Odlično! Streak safe · +'+(t.xp||0)+' XP today':'One case step, short speaking lines, light vocab · +'+(t.xp||0)+' XP');
   h+='<button class="td-card td-ring-card" onclick="S.goProgress()">';
   h+='<div class="td-ring-wrap"><svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="rgba(255,240,225,.1)" stroke-width="4.5"/><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="'+(doneCount===3?'var(--green)':'var(--accent)')+'" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><span class="td-ring-num">'+doneCount+'/3</span></div>';
   h+='<div style="flex:1;min-width:0"><div class="td-t">'+(doneCount===3?'All done for today!':'8-minute daily rhythm')+'</div>';
-  h+='<div class="td-s">'+(doneCount===3?'Odlično! Streak safe · +'+(t.xp||0)+' XP today':'One case step, short speaking lines, light vocab · +'+(t.xp||0)+' XP')+'</div></div>';
+  h+='<div class="td-s">'+esc(rhythmSub)+'</div></div>';
   h+='<span class="pr-ar">›</span></button>';
 
-  // 3. Speak Out Loud Card (Starter 2-4 word lines by default + hints)
+  // 3. Speak Out Loud + Your Turn Roleplay Card
   const qsTier=st.qsLv||'starter';
-  const qsDesc=qsTier==='starter'?'Starter · short 2 to 4 word lines with hints':qsTier==='everyday'?'Everyday · full Belgrade sentences with hints':'Stretch · longer B1 sentences with hints';
+  const qsDesc=qsTier==='starter'?'Starter · short 2 to 4 word lines + Belgrade roleplay':qsTier==='everyday'?'Everyday · full Belgrade lines + dialogue roleplay':'Stretch · longer B1 lines + dialogue roleplay';
   h+='<div class="td-card"><div class="td-row"><div class="td-row-left"><div class="td-ic gold">🎙️</div><div style="min-width:0">';
   h+='<div class="td-t">Speak out loud</div><div class="td-s">'+esc(qsDesc)+'</div></div></div>';
   h+='<span class="td-tag'+(t.s?' done':'')+'">'+(t.s?'Done ✓':'2 min')+'</span></div>';
   if(TUTOR_URL){
     h+='<div class="td-btns"><button class="td-btn-ok" onclick="S.startQuickSpeak(5)">Quick warm-up</button><button class="td-btn-soft" onclick="S.openSpeaking()">AI Voice Tutor</button></div>';
   }else{
-    h+='<div class="td-btns one"><button class="td-btn-ok" onclick="S.startQuickSpeak(5)">'+(t.s?'Do 5 more lines':'Start 5 short lines')+'</button></div>';
+    h+='<div class="td-btns"><button class="td-btn-ok" onclick="S.startQuickSpeak(5)">'+(t.s?'5 more lines':'5 short lines')+'</button><button class="td-btn-soft" onclick="S.startRoleplay()">Roleplay scene</button></div>';
   }
   h+='</div>';
 
@@ -5257,9 +5392,12 @@ renderPractice(){
   const t=_todayFlags();
   const bd=fcDueBreakdown();
   const seenGram=Object.keys(st.czg||{}).filter(k=>(st.czg[k]||{}).n).length;
+  const rpCount=pathUnits().filter(u=>u.dlg&&u.dlg.length).length;
   const rows=[
     {em:'✏️',bg:'accent',t:'Cases & Grammar (Cloze)',s:CLOZE_SR.length+' grammar rules · '+seenGram+' practiced'+(t.c?' · done today ✓':''),on:"S.setLearnMode('cloze')"},
+    {em:'⚡',bg:'accent',t:'Spot the Trigger (60s)',s:'Fast reflex drill · match prepositions & verbs to the right case',on:"S.startTriggerDrill()"},
     {em:'🎙️',bg:'gold',t:'Say it out loud',s:SPEAK_WARM_SR.length+' Belgrade prompts · break speaking freeze'+(t.s?' · done today ✓':''),on:"S.startQuickSpeak(5)"},
+    {em:'🎭',bg:'gold',t:'Your Turn Roleplay',s:(st.rpDone||[]).length+' of '+rpCount+' Belgrade dialogues · reply out loud',on:"S.setLearnMode('roleplay')"},
     ...(TUTOR_URL?[{em:'🗣️',bg:'gold',t:'AI Voice Tutor',s:fbUser?'Live push-to-talk with Zeka':'Sign in (Profile) to talk with Zeka',on:"S.openSpeaking()"}]:[]),
     {em:'⚡',bg:'ok',t:'Flashcards',s:bd.all.length+' cards due · spaced repetition'+(t.v?' · done today ✓':''),on:"S.setLearnMode('flashcards')"},
     {em:'🔤',bg:'soft',t:'Verbs',s:VERBS.length+' verbs · present, past and future',on:"st.grammarMode='verbs';S.setLearnMode('verbs')"},
@@ -5356,7 +5494,7 @@ renderQuickSpeak(){
   });
   h+='</div>';
   h+='<div class="qs-scene">'+esc(it.lv)+' · '+esc(it.scene)+'</div>';
-  h+='<div class="qs-card"><div class="qs-eyebrow">Say this in Serbian</div><div class="qs-prompt">'+esc(it.en)+'</div><div class="qs-sub">Say it out loud first, then tap reveal.</div>';
+  h+='<div class="qs-card">'+(it._retried?'<div class="retry-pill">↺ Retry · say it smoothly this time</div>':'')+'<div class="qs-eyebrow">Say this in Serbian</div><div class="qs-prompt">'+esc(it.en)+'</div><div class="qs-sub">Say it out loud first, then tap reveal.</div>';
   if(!st.qsRevealed){
     if(st.qsHintShown){
       h+='<div class="cz-hint-box">💡 '+esc(this._qsHintText(it))+'</div>';
@@ -5393,7 +5531,12 @@ qsRate(smooth){
   if(!st.spWarm)st.spWarm={};
   const r=st.spWarm[it.id]||{n:0,ok:0,last:0};
   st.spWarm[it.id]={n:(r.n||0)+1,ok:smooth?(r.ok||0)+1:0,last:Date.now()};
-  st.qsTotal++;if(smooth){st.qsSmooth++;sOk();haptic('success');}else{sCl();haptic('tap');}
+  st.qsTotal++;
+  if(smooth){st.qsSmooth++;sOk();haptic('success');}
+  else{
+    sCl();haptic('tap');
+    if(!it._retried)st.qsItems.push({...it,_retried:true});
+  }
   st.qsIdx++;st.qsRevealed=false;st.qsHintShown=false;
   save();
   this.renderQuickSpeak();
@@ -5422,6 +5565,272 @@ finishQuickSpeak(){
   if(streakHit)setTimeout(()=>showStreakMilestone(streakHit),600);
 },
 exitQuickSpeak(){sCl();this.goToday();},
+
+// ═══ QUICK CASE CHEAT SHEET (ACCESSIBLE FROM ANY DRILL) ═══
+openCaseSheet(focusId){
+  document.querySelectorAll('.lp-sheet').forEach(x=>x.remove());
+  haptic('tap');sCl();
+  const sheet=document.createElement('div');sheet.className='lp-sheet case-sheet';
+  let h='<div class="lp-card"><div class="lp-handle"></div>';
+  h+='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div class="lp-tit">Serbian Case Rules</div><button class="sub-back" id="cs-sheet-close">Close</button></div>';
+  h+='<div class="cs-sheet-list">';
+  CASE_STEPS.slice(0,5).forEach(s=>{
+    const hi=focusId&&focusId===s.id;
+    h+='<div class="cs-sheet-row'+(hi?' hi':'')+'">';
+    h+='<div class="cs-sheet-head"><span class="cs-sheet-name">'+esc(s.name)+'</span><span class="cs-sheet-q">'+esc(s.short)+'</span></div>';
+    h+='<div class="cs-sheet-trig">'+esc(s.trigger)+'</div>';
+    h+='<div class="cs-sheet-ex">'+s.rules.map(r=>esc(r)).join('<br>')+'</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  h+='<button class="lp-go" id="cs-sheet-trig">⚡ 60s Spot the Trigger Quiz</button>';
+  h+='</div>';
+  sheet.innerHTML=h;
+  _overlayHost().appendChild(sheet);
+  sheet.addEventListener('click',e=>{
+    if(e.target===sheet||e.target.id==='cs-sheet-close'){sheet.remove();return;}
+    if(e.target.id==='cs-sheet-trig'){sheet.remove();S.startTriggerDrill();}
+  });
+},
+
+// ═══ 60s SPOT THE TRIGGER REFLEX DRILL ═══
+_trRecent:new Set(),
+startTriggerDrill(n){
+  n=n||8;
+  const fresh=TRIGGER_SR.filter(x=>!this._trRecent.has(x.id));
+  let picked=this.sh([...fresh]).slice(0,n);
+  if(picked.length<n){
+    const ps=new Set(picked.map(x=>x.id));
+    picked=picked.concat(this.sh(TRIGGER_SR.filter(x=>!ps.has(x.id))).slice(0,n-picked.length));
+  }
+  if(this._trRecent.size+picked.length>=TRIGGER_SR.length)this._trRecent.clear();
+  picked.forEach(x=>this._trRecent.add(x.id));
+  st.trItems=picked.map(x=>({...x,done:false,ok:false}));
+  st.trIdx=0;st.trCorrect=0;st.trTotal=0;
+  this.goScr('trigger-drill');
+  this.renderTrigger();
+},
+renderTrigger(){
+  if(st.trIdx>=st.trItems.length){this.finishTriggerDrill();return;}
+  const it=st.trItems[st.trIdx];
+  document.getElementById('tr-count').textContent='Trigger Quiz · '+(st.trIdx+1)+' / '+st.trItems.length;
+  let h='<div class="sent-phase">';
+  if(it._retried)h+='<div style="text-align:center"><span class="retry-pill">↺ Retry · spot this trigger</span></div>';
+  h+='<div class="tr-card"><div class="qs-eyebrow">Which case does this trigger?</div>';
+  h+='<div class="tr-cue">'+esc(it.cue)+'</div>';
+  h+='<div class="tr-en">'+esc(it.en)+'</div></div>';
+  h+='<div class="tr-opts">';
+  CASE_STEPS.slice(0,5).forEach((s,i)=>{
+    h+='<button class="tr-opt" data-g="'+s.id+'" onclick="S.answerTrigger(\''+s.id+'\')"><span>'+(i+1)+'. '+esc(s.name)+'</span><span class="tr-sub">'+esc(s.short)+'</span></button>';
+  });
+  h+='</div><div id="tr-fb"></div>';
+  h+='<button class="vd-next" id="tr-next" style="display:none" onclick="S.nextTrigger()">Next</button></div>';
+  document.getElementById('tr-body').innerHTML=h;
+},
+answerTrigger(g){
+  const it=st.trItems[st.trIdx];if(!it||it.done)return;
+  const ok=g===it.g;
+  it.done=true;it.ok=ok;st.trTotal++;
+  document.querySelectorAll('#tr-body .tr-opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.g===it.g)b.classList.add('cor');
+    else if(b.dataset.g===g&&!ok)b.classList.add('inc');
+  });
+  const fb=document.getElementById('tr-fb');
+  const step=CASE_STEPS.find(x=>x.id===it.g);
+  if(ok){
+    st.trCorrect++;sCl();haptic('success');
+    fb.innerHTML='<div class="vd-fb ok">✅ '+esc(step?step.name:it.g)+' · <b>'+esc(it.ex)+'</b><small class="cz-why">'+esc(it.why)+'</small></div>';
+  }else{
+    sNo();haptic('error');
+    const retryQueued=!it._retried;
+    if(retryQueued)st.trItems.push({...it,done:false,ok:false,_retried:true});
+    fb.innerHTML='<div class="vd-fb bad">❌ It\'s <b>'+esc(step?step.name:it.g)+'</b> · '+esc(it.ex)+'<small class="cz-why">'+esc(it.why)+'</small>'+(retryQueued?'<small style="color:var(--gold)">We\'ll test this trigger again at the end</small>':'')+'</div>';
+  }
+  const nx=document.getElementById('tr-next');if(nx){nx.style.display='';nx.focus();}
+},
+nextTrigger(){st.trIdx++;this.renderTrigger();},
+finishTriggerDrill(){
+  sDn();
+  const pct=st.trTotal>0?Math.round(st.trCorrect/st.trTotal*100):0;
+  const streakHit=st.trTotal>0?bumpStreak():null;
+  if(st.trTotal>0){addXp(10);markToday('c');save();}
+  let h='<div class="done-wrap">';
+  h+=zekaHtml(pct>=85?'Sharp reflexes! Spotting the trigger word is half the battle with Serbian cases.':pct>=60?'Nice work. Repeat once more and those triggers become automatic.':'You are building the reflex. Peek at Rules anytime.');
+  h+='<div class="done-title">Trigger Quiz Done!</div>';
+  h+='<div class="done-stats">';
+  h+='<div class="done-stat"><div class="done-stat-v" style="color:var(--green)">'+st.trCorrect+'/'+st.trTotal+'</div><div class="done-stat-l">SPOTTED</div></div>';
+  h+='<div class="done-stat"><div class="done-stat-v" style="color:var(--gold)">'+pct+'%</div><div class="done-stat-l">ACCURACY</div></div>';
+  h+='</div><div class="done-btns">';
+  h+='<button class="btn-cta" onclick="S.startTriggerDrill(8)">Another 60s round</button>';
+  h+='<button class="btn-soft" onclick="S.startClozeSession(6,st.czStep||\'loc\')">Try real case sentences →</button>';
+  h+='<button class="btn-soft" onclick="S.exitTriggerDrill()">Back to Today</button></div></div>';
+  document.getElementById('tr-body').innerHTML=h;
+  if(streakHit)setTimeout(()=>showStreakMilestone(streakHit),600);
+},
+exitTriggerDrill(){sCl();save();this.goToday();},
+
+// ═══ YOUR TURN BELGRADE ROLEPLAY (30 PATH DIALOGUES) ═══
+_rpScenes(){return pathUnits().filter(u=>u.dlg&&u.dlg.length&&u.dlg.some(d=>d[0]===u.me));},
+renderRoleplayHome(){
+  const el=document.getElementById('roleplay-home');if(!el)return;
+  const scenes=this._rpScenes();
+  const done=st.rpDone||[];
+  const next=scenes.find(u=>!done.includes(u.id))||scenes[0];
+  let h='<div class="cz-hero" style="padding:8px 4px 10px"><div class="cz-hero-t">Your Turn Roleplay</div>';
+  h+='<div class="cz-hero-d">Real Belgrade mini-dialogues. Read the other person\'s Serbian line, say your reply out loud, then reveal to check.</div>';
+  h+='<div class="cz-hero-n">'+done.length+' of '+scenes.length+' scenes practiced</div></div>';
+  if(next){
+    const myN=next.dlg.filter(d=>d[0]===next.me).length;
+    h+='<div class="td-hero" style="margin-bottom:16px"><div class="td-hero-in">';
+    h+='<div class="td-hero-top"><span class="td-pill">Up next · Stage '+next.stage+'</span><span class="td-hero-meta">'+myN+' replies to say</span></div>';
+    h+='<div class="td-hero-t">'+next.ic+' '+esc(next.t)+'</div>';
+    h+='<div class="td-hero-d">'+esc(next.d)+'</div>';
+    h+='<button class="td-hero-btn" onclick="S.startRoleplay('+next.id+')">Start this scene →</button>';
+    h+='</div></div>';
+  }
+  [1,2,3,4].forEach(stg=>{
+    const list=scenes.filter(u=>u.stage===stg);if(!list.length)return;
+    const sg=PATH_STAGES_SR[stg]||{t:'Stage '+stg,lv:''};
+    h+='<div class="rp-stage-hdr">Stage '+stg+' · '+esc(sg.t)+'</div>';
+    list.forEach(u=>{
+      const isDone=done.includes(u.id);
+      const myN=u.dlg.filter(d=>d[0]===u.me).length;
+      h+='<div class="rd-row'+(isDone?' done':'')+'" onclick="S.startRoleplay('+u.id+')">';
+      h+='<span class="rd-row-em">'+u.ic+'</span>';
+      h+='<div class="rd-row-b"><div class="rd-row-t">'+esc(u.t)+'</div><div class="rd-row-m">'+esc(u.lv)+' · '+myN+' replies · play as '+esc(u.me)+'</div></div>';
+      h+=isDone?'<span class="rd-row-ck" data-icon="check"></span>':'<span class="rd-row-ar">›</span>';
+      h+='</div>';
+    });
+  });
+  el.innerHTML=h;
+  renderIcons(el);
+},
+startRoleplay(unitId){
+  sCl();
+  const scenes=this._rpScenes();
+  const done=st.rpDone||[];
+  const u=unitId?scenes.find(x=>x.id===unitId):(scenes.find(x=>!done.includes(x.id))||scenes[0]);
+  if(!u)return;
+  st.rp={u,idx:0,shown:[],revealed:false,hintShown:false,smooth:0,total:0,stumbled:[],replayMode:false,replayIdx:0,enOpen:{}};
+  this._rpAdvanceToUser();
+  this.goScr('roleplay-drill');
+  this.renderRoleplay();
+},
+_rpAdvanceToUser(){
+  const rp=st.rp;if(!rp)return;
+  while(rp.idx<rp.u.dlg.length&&rp.u.dlg[rp.idx][0]!==rp.u.me){
+    rp.shown.push({line:rp.u.dlg[rp.idx],side:'l',i:rp.idx});
+    rp.idx++;
+  }
+},
+rpToggleEn(i){
+  if(!st.rp)return;
+  st.rp.enOpen[i]=!st.rp.enOpen[i];
+  sCl();
+  this.renderRoleplay();
+},
+rpShowHint(){
+  if(!st.rp)return;
+  st.rp.hintShown=true;sCl();haptic('tap');
+  this.renderRoleplay();
+},
+rpReveal(){
+  if(!st.rp)return;
+  st.rp.revealed=true;sCl();haptic('light');
+  this.renderRoleplay();
+},
+rpRate(smooth){
+  const rp=st.rp;if(!rp)return;
+  rp.total++;
+  if(smooth){rp.smooth++;sOk();haptic('success');}
+  else{sCl();haptic('tap');}
+  if(!rp.replayMode){
+    const cur=rp.u.dlg[rp.idx];
+    rp.shown.push({line:cur,side:'r',i:rp.idx,ok:smooth});
+    if(!smooth)rp.stumbled.push({line:cur,cue:rp.idx>0?rp.u.dlg[rp.idx-1]:null});
+    rp.idx++;
+    rp.revealed=false;rp.hintShown=false;
+    this._rpAdvanceToUser();
+    if(rp.idx>=rp.u.dlg.length){
+      if(rp.stumbled.length){rp.replayMode=true;rp.replayIdx=0;}
+    }
+  }else{
+    rp.replayIdx++;
+    rp.revealed=false;rp.hintShown=false;
+  }
+  this.renderRoleplay();
+},
+renderRoleplay(){
+  const rp=st.rp;if(!rp)return;
+  const logEl=document.getElementById('rp-log'),panEl=document.getElementById('rp-panel');
+  const myTotal=rp.u.dlg.filter(d=>d[0]===rp.u.me).length;
+  const myDone=rp.shown.filter(x=>x.side==='r').length;
+  const finished=(!rp.replayMode&&rp.idx>=rp.u.dlg.length)||(rp.replayMode&&rp.replayIdx>=rp.stumbled.length);
+  document.getElementById('rp-count').textContent=rp.u.ic+' '+rp.u.t+(finished?'':rp.replayMode?' · Retry '+(rp.replayIdx+1)+'/'+rp.stumbled.length:' · Turn '+Math.min(myDone+1,myTotal)+'/'+myTotal);
+
+  let lh='<div class="rp-scene-bar">Playing as <b>'+esc(rp.u.me)+'</b> · tap EN on any line if you need a peek</div>';
+  rp.shown.forEach(item=>{
+    const d=item.line;
+    const showEn=item.side==='r'||!!rp.enOpen[item.i];
+    lh+='<div class="dlg-row '+item.side+'"><div class="dlg-b">';
+    lh+='<div class="dlg-who">'+esc(d[0])+(item.side==='l'?' <button type="button" class="rp-en-chip" onclick="S.rpToggleEn('+item.i+')">'+(showEn?'Hide EN':'EN')+'</button>':'')+'</div>';
+    lh+='<div class="dlg-sr">'+esc(d[1])+' '+spkBtn(d[1],'sr','spk-sm')+'</div>';
+    if(showEn)lh+='<div class="dlg-en">'+esc(d[2])+'</div>';
+    lh+='</div></div>';
+  });
+  logEl.innerHTML=lh;
+  requestAnimationFrame(()=>{logEl.scrollTop=logEl.scrollHeight;});
+
+  if(finished){
+    this._finishRoleplayPanel(panEl);
+    return;
+  }
+
+  const curLine=rp.replayMode?rp.stumbled[rp.replayIdx].line:rp.u.dlg[rp.idx];
+  const words=(curLine[1]||'').split(/\s+/).filter(Boolean);
+  const lead=words.slice(0,Math.min(2,Math.max(1,words.length-2))).join(' ');
+  const hintTxt=lead?('Start with: "'+lead+'…" ('+words.length+' word'+(words.length!==1?'s':'')+')'):('Short reply ('+words.length+' word)');
+
+  let ph='';
+  if(rp.replayMode)ph+='<div style="text-align:center"><span class="retry-pill">↺ Quick retry · say this line smoothly</span></div>';
+  ph+='<div class="rp-turn-lbl"><span>Your turn ('+esc(rp.u.me)+')</span><span>Say it out loud first</span></div>';
+  ph+='<div class="rp-prompt">'+esc(curLine[2])+'</div>';
+  if(!rp.revealed){
+    if(rp.hintShown)ph+='<div class="cz-hint-box" style="margin-top:0">💡 '+esc(hintTxt)+'</div>';
+    else ph+='<div style="text-align:center"><button class="cz-hint-btn" style="margin-top:0" onclick="S.rpShowHint()">💡 Need a hint?</button></div>';
+    ph+='<button class="qs-btn-rev" onclick="S.rpReveal()">Reveal Serbian</button>';
+  }else{
+    ph+='<div class="rp-reveal-box"><div class="qs-rev-lbl">Natural Belgrade reply</div><div class="rp-reveal-sr">'+esc(curLine[1])+' '+spkBtn(curLine[1],'sr','spk-sm')+'</div></div>';
+    ph+='<div class="qs-actions"><button class="qs-btn-bad" onclick="S.rpRate(false)">Stumbled</button><button class="qs-btn-good" onclick="S.rpRate(true)">Said it cleanly ✓</button></div>';
+    if(voiceAuto())voicePlay(curLine[1]);
+  }
+  panEl.innerHTML=ph;
+},
+_finishRoleplayPanel(panEl){
+  const rp=st.rp;if(!rp)return;
+  if(!rp.saved){
+    rp.saved=true;sDn();
+    if(!st.rpDone)st.rpDone=[];
+    if(!st.rpDone.includes(rp.u.id))st.rpDone.push(rp.u.id);
+    const streakHit=rp.total>0?bumpStreak():null;
+    if(rp.total>0){addXp(15);markToday('s');save();}
+    if(streakHit)setTimeout(()=>showStreakMilestone(streakHit),600);
+  }
+  const scenes=this._rpScenes();
+  const idx=scenes.findIndex(x=>x.id===rp.u.id);
+  const next=scenes[idx+1]||scenes.find(x=>!(st.rpDone||[]).includes(x.id))||null;
+  let ph='<div style="text-align:center">';
+  ph+='<div class="done-title" style="font-size:19px">Scene Complete! · '+rp.smooth+'/'+rp.total+' smooth</div>';
+  ph+='<div style="font-size:12.5px;color:var(--text-2);margin:4px 0 12px">+15 XP · Responding in real conversations is how freezing disappears.</div>';
+  ph+='<div class="done-btns" style="margin:0 auto">';
+  if(next)ph+='<button class="btn-cta" onclick="S.startRoleplay('+next.id+')">Next: '+esc(next.t)+' →</button>';
+  ph+='<button class="btn-soft" onclick="S.startRoleplay('+rp.u.id+')">Replay this scene</button>';
+  ph+='<button class="btn-soft" onclick="S.exitRoleplay()">Done</button>';
+  ph+='</div></div>';
+  panEl.innerHTML=ph;
+},
+exitRoleplay(){sCl();save();this.goHome();this.setLearnMode('roleplay');},
 
 // Shown once on a device that was last studying Italian when the course was retired.
 _italianNotice(){
@@ -5647,6 +6056,7 @@ startOverflowSession(){
 },
 
 renderFcCard(){
+  const prevWrap=document.getElementById('fc-card-wrap');if(prevWrap&&prevWrap._cleanupSwipe)prevWrap._cleanupSwipe();
   if(st.fcIdx>=st.fcCards.length){this.finishFcSession();return;}
   const card=st.fcCards[st.fcIdx];
   const w=card.word;
@@ -5685,7 +6095,9 @@ renderFcCard(){
   const seenN=cardState.views||0;
   const sibKnown=metBefore&&!!st.fc[fcKey(w.id,isSE?'es':'se')];
   const seenBadge=metBefore?'<div class="fc-seen">'+(sibKnown?'First time this way':'You\'ve met this word')+'</div>':seenN>0?'<div class="fc-seen">Seen '+seenN+'×</div>':'';
-  let h='<div class="fc-card-wrap" onclick="S.flipFc()">';
+  let h='<div class="fc-card-wrap" id="fc-card-wrap" onclick="S.flipFc()">';
+  h+='<div class="fc-swipe-badge good" id="fc-sw-good">Good ✓</div>';
+  h+='<div class="fc-swipe-badge again" id="fc-sw-again">Again ↺</div>';
   h+='<div class="fc-card" id="fc-card">';
   h+='<div class="fc-face fc-front">';
   h+=seenBadge;
@@ -5711,9 +6123,59 @@ renderFcCard(){
   h+='<button class="fc-rate-btn r-good" onclick="S.rateFc(2)">Good<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,2,metBefore)+'</span></button>';
   h+='<button class="fc-rate-btn r-easy" onclick="S.rateFc(3)">Easy<span class="fc-rate-ivl">'+fcIvlLabel(w.id,card.dir,3,metBefore)+'</span></button>';
   h+='</div>';
+  h+='<div class="fc-swipe-hint" id="fc-swipe-hint" style="display:none">Tap a rating or swipe card ← Again · Good →</div>';
   document.getElementById('fc-body').innerHTML=h;
   if(isSE)speakWord(w);
   st.fcFlipped=false;
+  this._wireFcSwipe();
+},
+_wireFcSwipe(){
+  const wrap=document.getElementById('fc-card-wrap');if(!wrap)return;
+  const goodB=document.getElementById('fc-sw-good'),againB=document.getElementById('fc-sw-again');
+  let sx=0,sy=0,dx=0,dragging=false,locked=false,swiped=false;
+  const start=(x,y)=>{if(!st.fcFlipped||swiped)return;sx=x;sy=y;dx=0;dragging=true;locked=false;wrap.style.transition='none';};
+  const move=(x,y,ev)=>{
+    if(!dragging||!st.fcFlipped)return;
+    const mx=x-sx,my=y-sy;
+    if(!locked){
+      if(Math.abs(mx)<10&&Math.abs(my)<10)return;
+      if(Math.abs(my)>Math.abs(mx)*0.9){dragging=false;wrap.style.transition='';return;}
+      locked=true;
+    }
+    if(ev&&ev.cancelable)ev.preventDefault();
+    dx=mx;
+    wrap.style.transform='translateX('+dx+'px) rotate('+(dx*0.035).toFixed(2)+'deg)';
+    const pct=Math.min(1,Math.abs(dx)/75);
+    if(goodB)goodB.style.opacity=dx>12?String(pct):'0';
+    if(againB)againB.style.opacity=dx<-12?String(pct):'0';
+  };
+  const end=()=>{
+    if(!dragging)return;dragging=false;
+    if(locked&&Math.abs(dx)>=72){
+      swiped=true;
+      const right=dx>0;
+      wrap.style.transition='transform .15s ease-out, opacity .15s ease-out';
+      wrap.style.transform='translateX('+(right?360:-360)+'px) rotate('+(right?14:-14)+'deg)';
+      wrap.style.opacity='0';
+      setTimeout(()=>S.rateFc(right?2:0),140);
+      return;
+    }
+    wrap.style.transition='transform .18s cubic-bezier(.22,.61,.36,1)';
+    wrap.style.transform='';
+    if(goodB)goodB.style.opacity='0';
+    if(againB)againB.style.opacity='0';
+  };
+  wrap.addEventListener('touchstart',e=>{if(e.touches.length===1)start(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  wrap.addEventListener('touchmove',e=>{if(e.touches.length===1)move(e.touches[0].clientX,e.touches[0].clientY,e);},{passive:false});
+  wrap.addEventListener('touchend',end,{passive:true});
+  wrap.addEventListener('touchcancel',end,{passive:true});
+  wrap.addEventListener('mousedown',e=>{if(e.button===0)start(e.clientX,e.clientY);});
+  const onMM=e=>{if(dragging)move(e.clientX,e.clientY,e);};
+  const onMU=()=>{if(dragging)end();};
+  window.addEventListener('mousemove',onMM);
+  window.addEventListener('mouseup',onMU);
+  const cleanup=()=>{window.removeEventListener('mousemove',onMM);window.removeEventListener('mouseup',onMU);};
+  wrap._cleanupSwipe=cleanup;
 },
 
 gotItFc(){
@@ -5745,9 +6207,12 @@ flipFc(){
   const cur=st.fcCards[st.fcIdx];if(cur&&cur.dir==='es')speakWord(cur.word);
   const ratings=document.getElementById('fc-ratings');
   if(ratings)ratings.style.display='flex';
+  const hint=document.getElementById('fc-swipe-hint');
+  if(hint)hint.style.display='';
 },
 
 rateFc(rating){
+  const wrap=document.getElementById('fc-card-wrap');if(wrap&&wrap._cleanupSwipe)wrap._cleanupSwipe();
   const card=st.fcCards[st.fcIdx];
   fcRate(card.word.id,card.dir,rating,!!card._testedNew);
   st.fcReviewed++;
@@ -5764,6 +6229,7 @@ rateFc(rating){
 },
 
 exitFc(){
+  const wrap=document.getElementById('fc-card-wrap');if(wrap&&wrap._cleanupSwipe)wrap._cleanupSwipe();
   sCl();
   this.goToday();
 },
@@ -6776,9 +7242,11 @@ renderClozeHome(){
   h+='<button class="cz-start" onclick="S.startClozeSession(6,\''+focus+'\')">Start · 6 sentences</button>';
   h+='<div style="display:flex;gap:8px;justify-content:center;margin-top:10px">';
   [6,10,15].forEach(n=>{
-    h+='<button style="padding:9px 16px;border:1px solid var(--divider);border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text-2);background:var(--surface)" onclick="S.startClozeSession('+n+',\''+focus+'\')">'+n+' sentences</button>';
+    h+='<button style="flex:1;padding:9px 8px;border:1px solid var(--divider);border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text-2);background:var(--surface)" onclick="S.startClozeSession('+n+',\''+focus+'\')">'+n+' sentences</button>';
   });
-  h+='</div></div>';
+  h+='</div>';
+  h+='<button class="td-btn-soft" style="width:100%;margin-top:12px" onclick="S.startTriggerDrill()">⚡ 60s Spot the Trigger warm-up</button>';
+  h+='</div>';
   el.innerHTML=h;
 },
 
@@ -6858,6 +7326,7 @@ renderCloze(){
     return '<span class="sent-tok">'+esc(tok)+'</span>';
   }).join('');
   let h='<div class="sent-phase">';
+  if(it._retried)h+='<div style="text-align:center"><span class="retry-pill">↺ Retry · try this one again</span></div>';
   h+='<div class="sent-lvl">'+esc(it.lv)+(it.focus?' · '+esc(it.focus):'')+'</div>';
   h+='<div class="sent-en">'+esc(it.en)+'</div>';
   h+='<div class="sent-display">'+display+'</div>';
@@ -6909,11 +7378,14 @@ answerCloze(btn){
   if(ok){st.czCorrect++;sCl();haptic('success');fb.innerHTML='<div class="vd-fb ok">✅ Correct!'+why+'</div>';}
   else{
     sNo();haptic('error');
+    const retryQueued=!it._retried;
+    if(retryQueued)st.czItems.push({...it,done:false,ok:false,_retried:true});
     let extra='';
     if(it.wordId!=null&&czNudgeDue(it.wordId)){
       const w=ALL_W.find(x=>x.id===it.wordId);st.czNudged.push(it.wordId);
       extra='<small>'+esc(w?w.l:'')+' is back in your next flashcard session</small>';
     }
+    if(retryQueued)extra+='<small style="color:var(--gold)">We\'ll try this one again at the end of the round</small>';
     fb.innerHTML='<div class="vd-fb bad">❌ It\'s <b>'+esc(it.answer)+'</b>'+why+extra+'</div>';
   }
   if(voiceHas(it.sr)){fb.insertAdjacentHTML('beforeend','<div class="hear-row">'+spkPair(it.sr,'spk-sm')+'<span>Hear the whole sentence</span></div>');if(voiceAuto())setTimeout(()=>voicePlay(it.sr),350);}
@@ -7196,14 +7668,15 @@ setLearnMode(mode){
     sentences:document.getElementById('sentence-home'),
     cloze:document.getElementById('cloze-home'),
     reading:document.getElementById('reading-home'),
-    listening:document.getElementById('listening-home')
+    listening:document.getElementById('listening-home'),
+    roleplay:document.getElementById('roleplay-home')
   };
   Object.entries(containers).forEach(([k,el])=>{if(el)el.style.display=k===mode?'':'none';});
   const navTab=mode==='today'?'today':mode==='lessons'?'course':'practice';
   document.querySelectorAll('#home-bnav .ni').forEach(b=>b.classList.toggle('act',b.dataset.nav===navTab));
   const titleEl=document.getElementById('h-title');
   if(titleEl)titleEl.textContent=mode==='today'?'Your Serbian today':mode==='lessons'?'Conversation Path':mode==='practice'?'All drills':'Zeka';
-  const subLabels={topics:'Topic Packs',flashcards:'Flashcards',match:'Match',verbs:'Verbs & Cases',sentences:'Daily Sentence',cloze:'Cases & Grammar',reading:'Graded Reading',listening:'Listening'};
+  const subLabels={topics:'Topic Packs',flashcards:'Flashcards',match:'Match',verbs:'Verbs & Cases',sentences:'Daily Sentence',cloze:'Cases & Grammar',reading:'Graded Reading',listening:'Listening',roleplay:'Your Turn Roleplay'};
   const subBar=document.getElementById('home-subbar');
   const subTit=document.getElementById('home-subtitle');
   if(subBar){
@@ -7222,6 +7695,7 @@ setLearnMode(mode){
   if(mode==='cloze')this.renderClozeHome();
   if(mode==='reading'&&typeof this.renderReadingHome==='function')this.renderReadingHome();
   if(mode==='listening')this.renderListeningHome();
+  if(mode==='roleplay')this.renderRoleplayHome();
 },
 
 // The ⋯ segment opens a bottom sheet listing every practice mode that is not
@@ -8416,8 +8890,9 @@ renderProgress(){
   let h='';
 
   // Hero row
+  const graceReady=st.streakGraceWeek!==_isoWeekKey(new Date());
   h+='<div class="pg-hero">';
-  h+='<div class="pg-stat"><div class="pg-stat-i">🔥</div><div class="pg-stat-v">'+(st.streak||0)+'</div><div class="pg-stat-l">Streak</div></div>';
+  h+='<div class="pg-stat"><div class="pg-stat-i">🔥</div><div class="pg-stat-v">'+(st.streak||0)+'</div><div class="pg-stat-l">Streak</div><div class="pg-grace">'+(graceReady?'🛡️ Rest day ready':'Rest day used')+'</div></div>';
   h+='<div class="pg-stat"><div class="pg-stat-i">🏆</div><div class="pg-stat-v">'+learnedWordCount()+'</div><div class="pg-stat-l">Words learned</div></div>';
   h+='<div class="pg-stat"><div class="pg-stat-i">⚡</div><div class="pg-stat-v">'+reviewedToday+'</div><div class="pg-stat-l">Today</div></div>';
   h+='</div>';
@@ -8585,6 +9060,22 @@ document.addEventListener('keydown',e=>{
       if(rev){e.preventDefault();rev.click();}
     }else if(st.qsRevealed&&(e.key==='1'||e.key==='2')){
       e.preventDefault();S.qsRate(e.key==='2');
+    }
+  }else if(activeScr('trigger-drill')){
+    if(e.key==='Enter'){
+      const nx=document.getElementById('tr-next');
+      if(nx&&nx.style.display!=='none'){e.preventDefault();nx.click();return;}
+    }
+    if('12345'.includes(e.key)){
+      const opts=document.querySelectorAll('#tr-body .tr-opt:not(:disabled)');
+      const b=opts[+e.key-1];if(b){e.preventDefault();b.click();}
+    }
+  }else if(activeScr('roleplay-drill')){
+    if((e.key===' '||e.key==='Enter')&&st.rp&&!st.rp.revealed){
+      const rev=document.querySelector('#rp-panel .qs-btn-rev');
+      if(rev){e.preventDefault();rev.click();}
+    }else if(st.rp&&st.rp.revealed&&(e.key==='1'||e.key==='2')){
+      e.preventDefault();S.rpRate(e.key==='2');
     }
   }
 });
